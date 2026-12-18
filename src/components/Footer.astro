@@ -1,33 +1,16 @@
 ---
-import { Image } from 'astro:assets';
-import logo from '../assets/logo.jpg';
 import { site } from '../config/site';
 ---
-<footer class="bg-white text-gray-700 py-12 border-t">
-  <div class="container mx-auto px-4">
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-      <div class="col-span-1 md:col-span-2">
-        <Image src={logo} alt="Palm Beach Dental Academy logo" height={192} class="h-16 md:h-24 w-auto object-contain mb-6" />
-        <p class="text-gray-600 max-w-sm mb-4">{site.tagline}</p>
-      </div>
-      <div>
-        <h2 class="font-bold text-lg mb-4 text-brand-blue">Contact</h2>
-        <ul class="space-y-2 text-gray-600">
-          <li><a href={site.phoneHref} class="text-brand-teal hover:opacity-70 transition-opacity">{site.phoneDisplay}</a></li>
-          <li><a href={`mailto:${site.email}`} class="text-brand-teal hover:opacity-70 transition-opacity break-all">{site.email}</a></li>
-          <li class="pt-2">{site.addressLines[0]}<br />{site.addressLines[1]}</li>
-        </ul>
-      </div>
-      <div>
-        <h2 class="font-bold text-lg mb-4 text-brand-blue">Legal</h2>
-        <ul class="space-y-2 text-gray-600">
-          <li><a class="text-brand-teal hover:opacity-70 transition-opacity" href="/terms">Terms &amp; Conditions</a></li>
-          <li><a class="text-brand-teal hover:opacity-70 transition-opacity" href="/privacy">Privacy Policy</a></li>
-        </ul>
-      </div>
+<footer class="bg-brand-gradient text-white py-8">
+  <div class="container mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+    <div>
+      <p class="display text-2xl mb-2">Palm Beach Dental Academy</p>
+      <p class="text-sm mb-1"><a href={site.phoneHref} class="hover:underline">{site.phoneDisplay}</a> · <a href={`mailto:${site.email}`} class="hover:underline break-all">{site.email}</a></p>
+      <p class="text-sm">{site.addressLines[0].replace(/,$/, '')}, {site.addressLines[1]}</p>
     </div>
-    <div class="border-t border-gray-100 pt-8 text-center text-gray-500 text-sm">
-      <p>© {new Date().getFullYear()} {site.legalName}. All rights reserved.</p>
+    <div class="md:text-right text-sm font-semibold text-brand-blue">
+      <p class="mb-1"><a href="/terms" class="hover:underline">Terms &amp; Conditions</a> · <a href="/privacy" class="hover:underline">Privacy Policy</a></p>
+      <p>© {new Date().getFullYear()} {site.legalName}</p>
     </div>
   </div>
 </footer>

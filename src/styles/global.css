@@ -1,34 +1,56 @@
 @import "tailwindcss";
+@import "@fontsource/barlow/400.css";
+@import "@fontsource/barlow/500.css";
+@import "@fontsource/barlow/600.css";
+@import "@fontsource/barlow/700.css";
+@import "@fontsource/barlow-condensed/700.css";
+@import "@fontsource/barlow-condensed/800.css";
 
+/* Design tokens taken from the client's membership mockup. */
 @theme {
-  --color-brand-blue: #1700d6;
-  --color-brand-teal: #0ab5af;
-  --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --color-brand-blue: #2c2978;  /* navy: headings, dark panels */
+  --color-brand-teal: #295eac;  /* blue: buttons, eyebrows, links */
+  --color-brand-sky: #498ed9;   /* card numerals */
+  --color-brand-cyan: #5ac0eb;  /* accents on navy */
+  --color-gray-50: #f1f4fb;     /* tinted section background */
+  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Barlow", ui-sans-serif, system-ui, sans-serif;
 }
 
 @utility container {
   width: 100%;
-  max-width: 1400px;
+  max-width: 1232px;
   margin-inline: auto;
   padding-inline: 2rem;
 }
 
 @layer base {
   *, ::before, ::after { border-color: var(--color-gray-200); }
-  html { scroll-behavior: smooth; scroll-padding-top: 9rem; }
-  @media (min-width: 768px) { html { scroll-padding-top: 11rem; } }
+  html { scroll-behavior: smooth; scroll-padding-top: 8rem; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  :focus-visible { outline: 2px solid var(--color-brand-blue); outline-offset: 2px; }
-  summary::-webkit-details-marker { display: none; }
+  body { color: #1b1f3b; }
+  :focus-visible { outline: 2px solid var(--color-brand-teal); outline-offset: 2px; }
+
+  /* Mockup headings: condensed, uppercase, one colour. */
+  h1, h2, .display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0;
+    line-height: 1.05;
+  }
 }
 
-.bg-brand-gradient { background: linear-gradient(90deg, #1700d6, #0ab5af); }
-.bg-brand-gradient-diagonal { background: linear-gradient(135deg, #1700d6, #0ab5af); }
+/* Headings are one colour in the mockup (unlayered so it wins over utilities). */
+:is(h1, h2, h3, h4) > span.text-brand-teal { color: var(--color-brand-blue); }
+
+.bg-brand-gradient,
+.bg-brand-gradient-diagonal { background: linear-gradient(90deg, #6a5fae 0%, #498ed9 50%, #58bae9 75%, #7aced8 100%); }
 
 /* Founding-offer switching. <html data-offer> is set in the <head> from the date
-   (see src/config/site.ts). Without JavaScript the standard offer is shown. */
-html:not([data-offer="founding"]) [data-offer-only="founding"] { display: none !important; }
-html[data-offer="founding"] [data-offer-only="standard"] { display: none !important; }
+   (see src/config/site.ts). Without JavaScript the founding offer is shown. */
+html[data-offer="standard"] [data-offer-only="founding"] { display: none !important; }
+html:not([data-offer="standard"]) [data-offer-only="standard"] { display: none !important; }
 
 /* Scroll reveal (progressive enhancement: only hides content when JS is running). */
 html.js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }

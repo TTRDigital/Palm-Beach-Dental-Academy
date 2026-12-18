@@ -26,6 +26,7 @@ Dates, prices, Stripe links, video IDs and tracking IDs all live in `src/config/
 
 - **Membership checkout links**: set `membership.foundingCheckoutUrl` and `membership.standardCheckoutUrl`.
   While they are empty the join buttons open an email to the academy.
-- **Founding Member Special**: shown automatically between `foundingStart` and `foundingEnd`
-  (US Eastern time). Outside that window the page shows only the standard card and the top
-  banner promotes the next Intensive. Add `?offer=founding` or `?offer=standard` to any URL to preview either state.
+- **Founding Member Special**: promoted from launch and switched off automatically after
+  `foundingEnd` (US Eastern time). After that the page shows only the standard card and the top
+  banner promotes the next Intensive. Add `?offer=standard` or `?offer=founding` to any URL to preview either state.
+- **Design**: colours and fonts follow the client's membership mockup and are defined in `src/styles/global.css`.

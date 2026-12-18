@@ -9,18 +9,18 @@ const submit = ['Complete X rays', 'Clinical photos', 'Scans', 'Patient history 
 ---
 <Base title="One on One with Dr. Jiveh | Palm Beach Dental Academy" description="Stuck on a complex case? Submit it and receive a private 40-minute treatment planning consultation with Dr. Farokh Jiveh for $590, scheduled within one week.">
   <section class="py-20 md:py-28 bg-white border-b">
-    <div class="container mx-auto px-4 max-w-4xl text-center">
-      <p class="text-sm md:text-base font-bold uppercase tracking-widest mb-4 text-brand-teal">Need a treatment plan quickly?</p>
+    <div class="container mx-auto max-w-4xl text-center">
+      <p class="text-xs font-bold uppercase tracking-[0.2em] mb-4 text-brand-teal">Need a treatment plan quickly?</p>
       <h1 class="text-4xl md:text-6xl font-black uppercase tracking-tight mb-6 leading-tight"><span class="text-brand-blue">One on One with</span><br /><span class="text-brand-teal">Dr. Jiveh</span></h1>
       <p class="text-lg md:text-xl text-gray-700 max-w-2xl mx-auto mb-10">Stuck on a complex case or unsure how to confidently present it to your patient?</p>
       <p class="text-lg text-gray-700 max-w-2xl mx-auto mb-10">Submit your case and receive a 40 minute private consultation with Dr. Jiveh for {oneOnOne.price}, with a consultation date provided within one week.</p>
-      <div class="rounded-2xl overflow-hidden shadow-xl max-w-3xl mx-auto">
+      <div class="rounded-xl overflow-hidden shadow-xl max-w-3xl mx-auto">
         <Image src={consult} alt="Dr. Jiveh conducting a private one-on-one virtual treatment planning consultation" widths={[480, 768, 1536]} sizes="(min-width: 768px) 768px, 100vw" loading="eager" class="w-full aspect-[16/9] object-cover" />
       </div>
     </div>
   </section>
   <section class="py-20 bg-gray-50">
-    <div class="container mx-auto px-4 max-w-4xl">
+    <div class="container mx-auto max-w-4xl">
       <h2 class="text-3xl md:text-4xl font-bold mb-6 leading-tight"><span class="text-brand-blue">25+ Years of Experience.</span> <span class="text-brand-teal">Focused on Your Case.</span></h2>
       <div class="space-y-4 text-lg text-gray-700">
         <p>Review your diagnosis, treatment options, sequencing, and the best approach for your patient.</p>
@@ -30,7 +30,7 @@ const submit = ['Complete X rays', 'Clinical photos', 'Scans', 'Patient history 
     </div>
   </section>
   <section class="py-20 bg-white">
-    <div class="container mx-auto px-4 max-w-4xl">
+    <div class="container mx-auto max-w-4xl">
       <h2 class="text-3xl md:text-4xl font-bold mb-6 leading-tight"><span class="text-brand-blue">What to</span> <span class="text-brand-teal">Submit</span></h2>
       <ul class="space-y-3">
         {submit.map((s) => <li class="flex items-start gap-3"><Check class="mt-1" /><span class="text-lg text-gray-700">{s}</span></li>)}
@@ -38,17 +38,17 @@ const submit = ['Complete X rays', 'Clinical photos', 'Scans', 'Patient history 
     </div>
   </section>
   <section class="py-20 bg-gray-50">
-    <div class="container mx-auto px-4 max-w-4xl">
-      <div class="bg-white rounded-3xl shadow-lg border border-gray-100 p-8 md:p-12 text-center">
+    <div class="container mx-auto max-w-4xl">
+      <div class="bg-white rounded-xl shadow-lg border border-gray-100 p-8 md:p-12 text-center">
         <h2 class="text-3xl md:text-4xl font-bold mb-4 leading-tight"><span class="text-brand-blue">Book Your</span> <span class="text-brand-teal">Consultation</span></h2>
         <p class="text-2xl font-bold mb-8 text-brand-blue">40 Minutes | {oneOnOne.price}</p>
-        <Button href={oneOnOne.checkoutUrl} external class="uppercase tracking-wider">Make Payment</Button>
+        <Button href={oneOnOne.checkoutUrl} external>Make Payment</Button>
         <p class="text-base text-gray-600 mt-8 max-w-xl mx-auto">Once payment is received, we'll contact you within 24 hours and schedule your consultation within one week.</p>
       </div>
     </div>
   </section>
   <section class="py-16 bg-white border-t">
-    <div class="container mx-auto px-4 max-w-4xl text-center">
+    <div class="container mx-auto max-w-4xl text-center">
       <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tight leading-tight"><span class="text-brand-blue">Get clarity.</span> <span class="text-brand-teal">Lose the fear.</span> <span class="text-brand-blue">Present with confidence.</span></h2>
     </div>
   </section>

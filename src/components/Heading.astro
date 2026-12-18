@@ -1,7 +1,7 @@
 ---
-// Two-tone section heading in the brand style: first part blue, second part teal.
-interface Props { as?: 'h1' | 'h2' | 'h3'; a: string; b?: string; eyebrow?: string; break?: boolean; class?: string; light?: boolean }
-const { as: Tag = 'h2', a, b, eyebrow, break: br = false, class: cls = 'text-3xl md:text-5xl font-bold leading-tight', light = false } = Astro.props;
+// Section heading in the mockup style: small blue eyebrow, navy condensed uppercase title.
+interface Props { as?: 'h1' | 'h2' | 'h3'; a: string; b?: string; eyebrow?: string; break?: boolean; class?: string }
+const { as: Tag = 'h2', a, b, eyebrow, break: br = false, class: cls = 'text-4xl md:text-5xl' } = Astro.props;
 ---
-{eyebrow && <p class={`text-sm md:text-base font-bold uppercase tracking-widest mb-4 ${light ? 'text-white/80' : 'text-brand-teal'}`}>{eyebrow}</p>}
-<Tag class={cls}><span class={light ? 'text-white' : 'text-brand-blue'}>{a}</span>{b && <>{br ? <br /> : ' '}<span class={light ? 'text-white' : 'text-brand-teal'}>{b}</span></>}</Tag>
+{eyebrow && <p class="text-xs font-bold uppercase tracking-[0.2em] mb-3 text-brand-teal">{eyebrow}</p>}
+<Tag class={`text-brand-blue ${cls}`}>{a}{b && <>{br ? <br /> : ' '}{b}</>}</Tag>

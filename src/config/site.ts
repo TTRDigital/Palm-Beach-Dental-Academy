@@ -27,7 +27,8 @@ export const membership = {
   // its button opens an email to the academy instead of a checkout.
   foundingCheckoutUrl: '',
   standardCheckoutUrl: '',
-  // Founding Member Special window (inclusive, US Eastern time).
+  // Founding Member Special: January 1 to March 31, 2027. The site promotes it from
+  // launch and switches to the standard offer automatically after foundingEnd (US Eastern).
   foundingStart: '2027-01-01',
   foundingEnd: '2027-03-31',
 };

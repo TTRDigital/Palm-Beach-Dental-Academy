@@ -36,7 +36,8 @@ const offerWindow = { start: membership.foundingStart, end: membership.foundingE
         d.classList.add('js');
         var forced = new URLSearchParams(location.search).get('offer');
         var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
-        var founding = today >= offerWindow.start && today <= offerWindow.end;
+        // The founding offer is promoted from launch until the end of the window.
+        var founding = today <= offerWindow.end;
         if (forced === 'founding' || forced === 'standard') founding = forced === 'founding';
         d.setAttribute('data-offer', founding ? 'founding' : 'standard');
       })();
@@ -59,7 +60,7 @@ const offerWindow = { start: membership.foundingStart, end: membership.foundingE
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:px-4 focus:py-2 focus:rounded-md focus:text-brand-blue focus:font-bold">Skip to content</a>
     <div class="flex min-h-screen flex-col font-sans overflow-x-hidden">
       <Header />
-      <main id="main" class="flex-1 pt-32 md:pt-40"><slot /></main>
+      <main id="main" class="flex-1 pt-36 sm:pt-[7.75rem]"><slot /></main>
       <Footer />
     </div>
     <script>
