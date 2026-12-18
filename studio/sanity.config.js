@@ -1,5 +1,6 @@
 import { defineConfig } from 'sanity';
 import { structureTool } from 'sanity/structure';
+import { loadContentTool } from './LoadContentTool.jsx';
 import { schemaTypes, singletonIds, singletonTitles } from '../content/schema.mjs';
 
 // Every page is a single document: editors open it, change it and press Publish.
@@ -23,6 +24,7 @@ export default defineConfig({
           ),
     }),
   ],
+  tools: (prev) => [...prev, loadContentTool],
   schema: {
     types: schemaTypes,
     templates: (templates) => templates.filter(({ schemaType }) => !singletons.has(schemaType)),
