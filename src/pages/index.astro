@@ -5,10 +5,10 @@ import Button from '../components/Button.astro';
 import Check from '../components/Check.astro';
 import Heading from '../components/Heading.astro';
 import YouTube from '../components/YouTube.astro';
-import heroImg from '../assets/virtual-case-discussion.png';
+import heroImg from '../assets/live-patient-training.jpg';
 import communityImg from '../assets/community-dinner.jpg';
 import portrait from '../assets/dr-farokh-jiveh.jpg';
-import intensiveImg from '../assets/live-patient-training.jpg';
+import intensiveImg from '../assets/clinical-photography.jpg';
 import oneOnOneImg from '../assets/one-on-one-consultation.png';
 import { membership, intensive, oneOnOne, joinHref, checkoutOrEmail } from '../config/site';
 
@@ -95,7 +95,9 @@ const faqSchema = {
             <p data-offer-only="founding" class="text-sm text-gray-600 max-w-[15rem]">2027 Founding Member Special: 15 months for the price of 12.</p>
           </div>
         </div>
-        <Image src={heroImg} alt="Dr. Jiveh presenting a case to member dentists in a live virtual discussion" widths={[480, 768, 1100, 1536]} sizes="(min-width: 1024px) 560px, 100vw" loading="eager" fetchpriority="high" class="rounded-xl w-full aspect-[8/9] max-lg:aspect-[4/3] object-cover" />
+        <div class="rounded-xl overflow-hidden">
+          <Image src={heroImg} alt="Dr. Jiveh treating a live patient while doctors observe" widths={[480, 768, 1100, 1536]} sizes="(min-width: 1024px) 560px, 100vw" loading="eager" fetchpriority="high" class="w-full aspect-[5/4] max-lg:aspect-[4/3] object-cover scale-[1.08] origin-top" />
+        </div>
       </div>
     </div>
   </section>
@@ -316,7 +318,7 @@ const faqSchema = {
       </div>
       <div class="grid md:grid-cols-2 gap-6">
         <article class="bg-white rounded-xl overflow-hidden border border-gray-200 flex flex-col" data-reveal>
-          <Image src={intensiveImg} alt="Dr. Jiveh treating a live patient while doctors observe" widths={[480, 768, 1100]} sizes="(min-width: 768px) 580px, 100vw" class="w-full aspect-[16/9] object-cover" />
+          <Image src={intensiveImg} alt="Doctors observing a clinical photography session in Dr. Jiveh’s office" widths={[480, 768, 1100]} sizes="(min-width: 768px) 580px, 100vw" class="w-full aspect-[16/9] object-cover" />
           <div class="p-7 flex flex-col flex-1">
             <h3 class="display text-3xl text-brand-blue mb-3">2-Day Live Patient Aesthetic Intensive</h3>
             <p class="text-[15px] text-gray-900 leading-relaxed mb-3">Spend two days in Dr. Jiveh’s office watching him treat real patients, from diagnosis to final delivery. Limited to 5–6 doctors, and includes one complimentary month of membership.</p>
