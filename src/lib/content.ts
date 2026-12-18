@@ -1,6 +1,16 @@
 // Loads page content from Sanity and falls back, field by field, to content/seed.mjs.
 import { documents } from '../../content/seed.mjs';
 import { toBlocks } from '../../content/rich.mjs';
+import { AsyncLocalStorage } from 'node:async_hooks';
+import { stegaEncodeSourceMap } from '@sanity/client/stega';
+
+// Set per request by src/middleware.ts. In edit mode (?edit=1) text carries invisible
+// markers that let the Studio's Presentation view open the right field on click.
+export const requestMode = new AsyncLocalStorage<{ edit: boolean }>();
+const isEdit = () => requestMode.getStore()?.edit === true;
+
+// Values used in links, lookups and <head> must stay clean.
+const plainKeys = /(link|href|url|youtubeIds?|endDate|phone|email|seoTitle|seoDescription|alt)$/i;
 
 export const sanity = { projectId: 'kzm0bb3d', dataset: 'production', apiVersion: '2024-01-01' };
 
@@ -34,14 +44,25 @@ const fallback: Any = Object.fromEntries(Object.entries(documents).map(([id, d]:
 
 let cache: { at: number; data: Promise<Any> } | undefined;
 
-async function load(): Promise<Any> {
+async function load(edit: boolean): Promise<Any> {
   const ids = Object.keys(documents);
   const query = encodeURIComponent(`*[_id in ${JSON.stringify(ids)}]`);
-  const url = `https://${sanity.projectId}.apicdn.sanity.io/v${sanity.apiVersion}/data/query/${sanity.dataset}?query=${query}&perspective=published`;
+  const host = edit ? 'api' : 'apicdn';
+  const url = `https://${sanity.projectId}.${host}.sanity.io/v${sanity.apiVersion}/data/query/${sanity.dataset}?query=${query}&perspective=published${edit ? '&resultSourceMap=withKeyArraySelector' : ''}`;
   let docs: Any[] = [];
   try {
     const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
-    if (res.ok) docs = (await res.json()).result ?? [];
+    if (res.ok) {
+      const body = await res.json();
+      docs = body.result ?? [];
+      if (edit && body.resultSourceMap) {
+        docs = stegaEncodeSourceMap(docs, body.resultSourceMap, {
+          enabled: true,
+          studioUrl: '/studio',
+          filter: (props) => !props.sourcePath.some((part) => typeof part === 'string' && plainKeys.test(part)) && props.filterDefault(props),
+        });
+      }
+    }
   } catch {
     // Sanity unreachable: the site still renders from the seed content.
   }
@@ -50,7 +71,8 @@ async function load(): Promise<Any> {
 }
 
 export async function getContent(): Promise<Any> {
-  if (!cache || Date.now() - cache.at > 30_000) cache = { at: Date.now(), data: load() };
+  if (isEdit()) return load(true);
+  if (!cache || Date.now() - cache.at > 30_000) cache = { at: Date.now(), data: load(false) };
   return cache.data;
 }
 

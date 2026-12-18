@@ -6,10 +6,10 @@ import vercel from '@astrojs/vercel';
 export default defineConfig({
   site: 'https://www.palmbeachdentalacademy.com',
   trailingSlash: 'never',
-  // Pages are rendered on Vercel from Sanity content and cached for a minute,
-  // so an edit published in the CMS is live shortly after, without a redeploy.
+  // Pages are rendered on Vercel from Sanity content; src/middleware.ts caches them
+  // for a minute, so an edit published in the CMS is live shortly after.
   output: 'server',
-  adapter: vercel({ isr: { expiration: 60 } }),
+  adapter: vercel(),
   redirects: {
     '/study-club': { status: 301, destination: '/' },
     '/cms': { status: 302, destination: '/studio' },

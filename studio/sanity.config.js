@@ -1,5 +1,6 @@
 import { defineConfig } from 'sanity';
 import { structureTool } from 'sanity/structure';
+import { presentationTool, defineDocuments } from 'sanity/presentation';
 import { loadContentTool } from './LoadContentTool.jsx';
 import { schemaTypes, singletonIds, singletonTitles } from '../content/schema.mjs';
 
@@ -13,6 +14,21 @@ export default defineConfig({
   projectId: 'kzm0bb3d',
   dataset: 'production',
   plugins: [
+    // "Presentation": the live site with hover-to-edit. Click any text to open its field.
+    presentationTool({
+      previewUrl: { initial: '/?edit=1' },
+      resolve: {
+        mainDocuments: defineDocuments([
+          { route: '/', filter: '_id == "homePage"' },
+          { route: '/live-patient-intensive', filter: '_id == "intensivePage"' },
+          { route: '/one-on-one', filter: '_id == "oneOnOnePage"' },
+          { route: '/about', filter: '_id == "aboutPage"' },
+          { route: '/testimonials', filter: '_id == "testimonialsPage"' },
+          { route: '/terms', filter: '_id == "termsPage"' },
+          { route: '/privacy', filter: '_id == "privacyPage"' },
+        ]),
+      },
+    }),
     structureTool({
       structure: (S) =>
         S.list()

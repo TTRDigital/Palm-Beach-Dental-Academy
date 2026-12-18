@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { metaPixelId } from '../config/site';
 import { getContent } from '../lib/content';
+import VisualEditing from '../components/VisualEditing.astro';
 interface Props { title: string; description?: string; noindex?: boolean }
 const { title, description, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -106,5 +107,6 @@ const offerWindow = { end: settings.foundingOffer.endDate };
         });
       });
     </script>
+    {Astro.locals.edit && <VisualEditing />}
   </body>
 </html>
