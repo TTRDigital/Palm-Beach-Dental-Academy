@@ -1,0 +1,12 @@
+---
+interface Props { href: string; variant?: 'teal' | 'white' | 'outline'; size?: 'md' | 'lg'; external?: boolean; class?: string; [key: string]: any }
+const { href, variant = 'teal', size = 'lg', external = false, class: cls = '', ...rest } = Astro.props;
+const variants = {
+  teal: 'bg-brand-teal text-white',
+  white: 'bg-white text-brand-blue',
+  outline: 'border-2 border-brand-teal text-brand-teal bg-white',
+};
+const sizes = { md: 'text-base px-8 min-h-[48px]', lg: 'text-lg px-8 md:px-10 min-h-[52px]' };
+const ext = external && href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+<a href={href} class={`inline-flex items-center justify-center text-center rounded-full font-bold shadow-lg hover:opacity-90 hover:shadow-xl transition-all ${variants[variant]} ${sizes[size]} ${cls}`} {...ext} {...rest}><slot /></a>

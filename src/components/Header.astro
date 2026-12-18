@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.jpg';
+import { nav, joinHref, intensive } from '../config/site';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<header class="fixed top-0 left-0 z-50 w-full bg-white/95 backdrop-blur-sm transition-shadow duration-300" data-header>
+  <a href={joinHref} data-offer-only="founding" class="block bg-brand-gradient text-white py-2 px-4 text-center leading-snug text-sm max-[480px]:text-xs hover:opacity-95">
+    <strong>2027 Founding Member Special:</strong> 15 months for the price of 12. Ends March 31. <span class="font-bold underline underline-offset-2 whitespace-nowrap">Join now →</span>
+  </a>
+  <a href="/live-patient-intensive" data-offer-only="standard" class="block bg-brand-gradient text-white py-2 px-4 text-center font-bold leading-snug text-sm max-[480px]:text-xs hover:opacity-95">
+    2-Day Live Patient Aesthetic Intensive — {intensive.dates}. {intensive.seats}.
+  </a>
+  <div class="container mx-auto flex h-24 md:h-32 items-center justify-between px-4">
+    <a class="flex items-center gap-2 py-2" href="/">
+      <Image src={logo} alt="Palm Beach Dental Academy logo" height={192} loading="eager" class="h-16 md:h-24 w-auto object-contain" />
+    </a>
+    <nav class="hidden lg:flex items-center gap-6 xl:gap-8" aria-label="Main">
+      {nav.map((item) => (
+        <a class={`text-sm font-bold transition-opacity hover:opacity-70 ${isActive(item.href) ? 'text-brand-teal' : 'text-brand-blue'}`} href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+      ))}
+      <a class="rounded-full bg-brand-teal text-white px-8 h-12 flex items-center justify-center font-bold hover:opacity-90 transition-opacity" href={joinHref}>Join Now</a>
+    </nav>
+    <div class="flex lg:hidden items-center gap-3">
+      <a class="rounded-full bg-brand-teal text-white text-xs font-bold px-4 h-9 flex items-center justify-center" href={joinHref}>Join Now</a>
+      <button type="button" class="p-2 -mr-2 text-brand-blue" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+        <svg data-icon-open xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+        <svg data-icon-close class="hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-gray-100 bg-white px-4 py-4 max-h-[calc(100vh-8rem)] overflow-y-auto" data-menu>
+    <nav class="flex flex-col gap-4" aria-label="Mobile">
+      {nav.map((item) => (
+        <a class={`text-lg font-bold ${isActive(item.href) ? 'text-brand-teal' : 'text-brand-blue'}`} href={item.href}>{item.label}</a>
+      ))}
+      <a class="rounded-full bg-brand-teal text-white w-full mt-2 py-3 text-center font-bold min-h-[48px] flex items-center justify-center" href={joinHref}>Join Now</a>
+    </nav>
+  </div>
+</header>

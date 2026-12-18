@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import portrait from '../assets/dr-farokh-jiveh.jpg';
+import { joinHref } from '../config/site';
+---
+<Base title="About Us | Palm Beach Dental Academy" description="Palm Beach Dental Academy was founded by Dr. Farokh Jiveh to help dentists elevate their clinical excellence, patient experience and practice success.">
+  <section class="py-24 bg-white border-b">
+    <div class="container mx-auto px-4 text-center">
+      <h1 class="text-4xl md:text-6xl font-bold uppercase tracking-tight"><span class="text-brand-blue">About</span> <span class="text-brand-teal">Us</span></h1>
+    </div>
+  </section>
+  <section class="py-24 bg-white">
+    <div class="container mx-auto px-4 max-w-5xl">
+      <div class="grid md:grid-cols-12 gap-12 items-start">
+        <div class="md:col-span-5 relative">
+          <div class="absolute -inset-4 opacity-10 rounded-3xl blur-3xl -z-10 bg-brand-teal"></div>
+          <Image src={portrait} alt="Dr. Farokh Jiveh" widths={[400, 640, 981]} sizes="(min-width: 768px) 400px, 100vw" loading="eager" class="w-full rounded-2xl shadow-xl aspect-[3/4] object-cover" />
+        </div>
+        <div class="md:col-span-7 space-y-6 text-lg text-gray-700">
+          <p>Palm Beach Dental Academy was founded on the belief that exceptional dentistry is about more than mastering clinical techniques. It is about creating beautiful, life-changing results, delivering an extraordinary patient experience, building a thriving practice, and becoming the kind of leader who inspires confidence in every aspect of life.</p>
+          <p>Founded by Dr. Farokh Jiveh, Palm Beach Dental Academy offers immersive, hands-on education for dentists who are committed to elevating their clinical excellence and practice success. Through live patient treatment, personalized mentorship, and intimate small-group training, the Academy provides practical, real-world education that helps clinicians gain the confidence, skills, and systems to consistently deliver exceptional cosmetic dentistry.</p>
+          <p>Dr. Jiveh is one of the country's leading cosmetic and aesthetic dentists, with more than 25 years of experience in cosmetic, reconstructive, and rehabilitative dentistry. As the founder of <a href="http://smilesbyjiveh.com/" target="_blank" rel="noopener noreferrer" class="font-semibold text-brand-teal hover:underline">Smiles by Jiveh</a>, a premier cosmetic dental practice in South Florida, he has built a reputation for creating life-changing smile transformations through advanced aesthetic dentistry combined with an unparalleled concierge patient experience. Every course at Palm Beach Dental Academy is grounded in the same clinical philosophy, attention to detail, and patient-centered approach that have made his practice a destination for cosmetic dentistry.</p>
+          <p>A former President of the Florida Academy of Cosmetic Dentistry, Dr. Jiveh is also an internationally recognized educator and speaker. He lectures throughout the United States and abroad on cosmetic dentistry, dental photography, direct and indirect restorations, leadership in dentistry, practice growth, and transitioning to successful fee-for-service models. His passion lies not only in teaching advanced techniques, but in helping dentists think differently about the way they practice, communicate, lead, and serve their patients.</p>
+          <p>Beyond clinical excellence, Dr. Jiveh believes that sustainable success begins with personal growth. Following his own journey through professional burnout and transformation, he co-founded <a href="https://www.emanateleadership.com/" target="_blank" rel="noopener noreferrer" class="font-semibold text-brand-teal hover:underline">Emanate Leadership</a>, a leadership movement dedicated to helping dentists, entrepreneurs and organizational leaders reconnect with purpose, strengthen their relationships, improve their health and well-being, and create greater fulfillment both inside and outside of work. Through coaching, memberships, retreats, and mentorship, Emanate Leadership complements the Academy's clinical education by developing the mindset and leadership skills that allow dentists to thrive in every area of life.</p>
+          <p>At the heart of everything Dr. Jiveh teaches is a simple philosophy: when dentists pursue continual growth—clinically, professionally, and personally—they naturally attract the right patients, build exceptional teams, and create practices that reflect their highest values. His emphasis on authenticity, self-mastery, and intrinsic motivation has helped hundreds of dentists elevate not only their dentistry, but the quality of their careers and lives.</p>
+          <p>Together, Palm Beach Dental Academy, Smiles by Jiveh, and Emanate Leadership represent a complete ecosystem for the modern dentist—where world-class clinical education, real-world practice success, and transformational leadership come together to help clinicians create extraordinary smiles, exceptional businesses, and deeply fulfilling lives.</p>
+          <div class="pt-8"><Button href={joinHref}>Join Our Community</Button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

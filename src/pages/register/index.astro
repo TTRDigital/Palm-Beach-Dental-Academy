@@ -1,0 +1,111 @@
+---
+import Base from '../../layouts/Base.astro';
+import { intensive, leadConnector } from '../../config/site';
+const input = 'flex w-full rounded-md border border-gray-200 px-3 py-2 text-base bg-gray-50 min-h-[48px] focus:outline-none focus:ring-2 focus:ring-brand-blue focus:ring-offset-2';
+const label = 'block text-sm font-bold text-gray-700';
+---
+<Base title={`Register | Palm Beach Dental Academy — ${intensive.dates}`} description={`Register for the 2-Day Live Patient Aesthetic Intensive, ${intensive.dates}, ${intensive.location}. Tuition ${intensive.tuition}.`}>
+  <div class="py-24 bg-gray-50 min-h-[80vh] flex items-center">
+    <div class="container mx-auto px-4 max-w-2xl">
+      <div class="bg-white p-8 md:p-12 rounded-3xl shadow-lg border border-gray-100">
+        <div class="mb-8 text-center">
+          <div class="inline-flex items-center justify-center space-x-2 mb-6" aria-label="Step 1 of 2">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-sm bg-brand-teal">1</span>
+            <div class="w-12 h-1 bg-gray-200"></div>
+            <span class="w-8 h-8 rounded-full flex items-center justify-center bg-gray-200 text-gray-500 font-bold text-sm">2</span>
+          </div>
+          <h1 class="text-3xl md:text-4xl font-bold mb-2 leading-tight"><span class="text-brand-blue">Register for Palm Beach Dental Academy</span><br /><span class="text-brand-teal">2-Day Live Patient Aesthetic Intensive</span></h1>
+          <p class="text-lg font-bold mb-1 text-brand-blue">{intensive.dates}</p>
+          <p class="text-base font-semibold text-gray-600 mb-4">{intensive.location}</p>
+          <div class="bg-gray-50 rounded-xl p-5 mb-4 border border-gray-200 text-left">
+            <p class="text-xs uppercase tracking-wider font-bold mb-3 text-center text-brand-teal">Tuition &amp; Registration</p>
+            <p class="text-3xl font-extrabold text-center mb-1 text-brand-blue">{intensive.tuition}</p>
+            <p class="text-sm text-gray-600 mt-4 text-center">Complete the registration form below to pay your CE tuition and secure your seat.</p>
+            <p class="text-sm font-semibold text-gray-700 mt-2 text-center">Your registration is not complete and your seat is not reserved until payment has been submitted.</p>
+          </div>
+        </div>
+        <form class="space-y-6" id="register-form" data-endpoint={leadConnector.endpoint} data-tracking-id={leadConnector.trackingId} data-location-id={leadConnector.locationId} data-source-field={leadConnector.sourceFieldId} data-date-field={leadConnector.courseDateFieldId} data-course-date={intensive.dates}>
+          <p class="text-lg font-bold text-center text-brand-blue">Course date: {intensive.dates}</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-2"><label class={label} for="firstName">First Name <span class="text-red-500">*</span></label><input class={input} id="firstName" name="firstName" autocomplete="given-name" required /></div>
+            <div class="space-y-2"><label class={label} for="lastName">Last Name <span class="text-red-500">*</span></label><input class={input} id="lastName" name="lastName" autocomplete="family-name" required /></div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-2"><label class={label} for="email">Email Address <span class="text-red-500">*</span></label><input class={input} type="email" id="email" name="email" autocomplete="email" required /></div>
+            <div class="space-y-2"><label class={label} for="phone">Mobile Phone <span class="text-red-500">*</span></label><input class={input} type="tel" id="phone" name="phone" autocomplete="tel" minlength="10" required /></div>
+          </div>
+          <div class="space-y-2"><label class={label} for="practiceName">Practice Name <span class="text-red-500">*</span></label><input class={input} id="practiceName" name="practiceName" autocomplete="organization" required /></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-2"><label class={label} for="city">City <span class="text-red-500">*</span></label><input class={input} id="city" name="city" autocomplete="address-level2" required /></div>
+            <div class="space-y-2"><label class={label} for="state">State <span class="text-red-500">*</span></label><input class={input} id="state" name="state" autocomplete="address-level1" required /></div>
+          </div>
+          <div class="space-y-2">
+            <label class={label} for="source">How did you hear about Palm Beach Dental Academy? <span class="text-red-500">*</span></label>
+            <select class={input} id="source" name="source" required>
+              <option value="">Select an option</option>
+              <option value="Instagram">Instagram</option>
+              <option value="Facebook">Facebook</option>
+              <option value="Colleague">Colleague / Friend</option>
+              <option value="Email">Email</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="flex flex-row items-start space-x-3 rounded-lg border border-gray-200 bg-gray-50 p-4">
+            <input type="checkbox" class="mt-1 h-5 w-5 rounded border-gray-300 accent-brand-teal" id="spamCheck" name="spamCheck" required />
+            <div class="space-y-1 leading-none">
+              <label class="text-sm font-bold text-gray-700 cursor-pointer" for="spamCheck">I'm not a robot <span class="text-red-500">*</span></label>
+              <p class="text-xs text-gray-500">Please check this box to confirm you are a real person.</p>
+            </div>
+          </div>
+          <div class="bg-gray-50 rounded-xl p-5 border border-gray-200 text-center">
+            <p class="text-sm font-semibold text-gray-700 mb-1">Course Tuition</p>
+            <p class="text-3xl font-extrabold mb-3 text-brand-blue">{intensive.tuition}</p>
+            <p class="text-sm text-gray-600">Submitting your information alone does not reserve a seat. Your registration is confirmed only after payment has been successfully completed.</p>
+          </div>
+          <button class="inline-flex items-center justify-center w-full bg-brand-teal text-white hover:opacity-90 rounded-full text-base md:text-lg py-3 font-bold uppercase tracking-wider mt-2 min-h-[48px] disabled:opacity-50 cursor-pointer" type="submit">Continue to Payment →</button>
+        </form>
+        <div class="mt-10 text-center border-t border-gray-100 pt-8">
+          <h2 class="text-xl font-bold mb-3 text-brand-blue">What Happens Next?</h2>
+          <p class="text-sm text-gray-600 max-w-md mx-auto mb-2">After completing payment, you'll receive confirmation of your registration along with additional information to help you prepare for your Palm Beach Dental Academy experience.</p>
+          <p class="text-sm font-semibold text-gray-700">We look forward to welcoming you to Palm Beach.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Sends the registration to the academy's CRM (LeadConnector) exactly as the
+    // previous site did, then moves on to the payment step.
+    const form = document.querySelector<HTMLFormElement>('#register-form');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const v = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+      const d = form.dataset;
+      const event = {
+        type: 'external_form_submission',
+        timestamp: Date.now(),
+        formId: 'Registration Form',
+        formData: {
+          name: `${v.firstName} ${v.lastName}`.trim(), first_name: v.firstName, last_name: v.lastName, email: v.email,
+          phone: v.phone, companyName: v.practiceName, city: v.city, state: v.state,
+          [d.sourceField!]: v.source, [d.dateField!]: d.courseDate,
+        },
+        formLabels: {
+          name: 'Full Name', first_name: 'First Name', last_name: 'Last Name', email: 'Email Address', phone: 'Mobile Phone',
+          companyName: 'Practice Name', city: 'City', state: 'State',
+          [d.sourceField!]: 'How Heard About Us', [d.dateField!]: 'Course Date Selected',
+        },
+        url: location.href, title: document.title, path: location.pathname, userAgent: navigator.userAgent,
+        trackingId: d.trackingId, locationId: d.locationId, sessionId: crypto.randomUUID(),
+        properties: { deviceType: /Mobile|Android|iPhone/i.test(navigator.userAgent) ? 'mobile' : 'desktop' },
+      };
+      const body = new FormData();
+      body.append('event', JSON.stringify(event));
+      fetch(d.endpoint!, { method: 'POST', headers: { version: '2021-07-28' }, body, keepalive: true }).catch(() => {});
+      setTimeout(() => location.assign('/register/thank-you'), 500);
+    });
+  </script>
+</Base>
