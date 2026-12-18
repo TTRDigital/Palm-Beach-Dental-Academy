@@ -10,7 +10,11 @@ export default defineConfig({
   // so an edit published in the CMS is live shortly after, without a redeploy.
   output: 'server',
   adapter: vercel({ isr: { expiration: 60 } }),
-  redirects: { '/study-club': { status: 301, destination: '/' } },
+  redirects: {
+    '/study-club': { status: 301, destination: '/' },
+    '/cms': { status: 302, destination: '/studio' },
+    '/admin': { status: 302, destination: '/studio' },
+  },
   integrations: [
     sitemap({
       filter: (page) => !/\/(register\/thank-you|thank-you|study-club|404)$/.test(page),
