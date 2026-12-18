@@ -47,5 +47,9 @@ All page copy, images, prices, dates and checkout links live in Sanity
 - `SANITY_WRITE_TOKEN=... npm run seed` loads the seed into Sanity without
   touching documents that already exist (`-- --force` overwrites them).
 
+The dataset is private: set `SANITY_READ_TOKEN` (a Viewer token) in the Vercel
+project's environment variables so the site can read it. The Studio's
+Presentation view (`/studio/presentation`) gives hover-to-edit on the live pages.
+
 The site's address must be listed under CORS origins (with credentials) in the
 Sanity project settings for the Studio to sign in.

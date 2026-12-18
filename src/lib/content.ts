@@ -47,11 +47,15 @@ let cache: { at: number; data: Promise<Any> } | undefined;
 async function load(edit: boolean): Promise<Any> {
   const ids = Object.keys(documents);
   const query = encodeURIComponent(`*[_id in ${JSON.stringify(ids)}]`);
+  // The dataset is private, so reads need SANITY_READ_TOKEN (a Viewer token set in Vercel).
+  // With it, edit mode also shows unpublished drafts; visitors only ever get published content.
+  const token = process.env.SANITY_READ_TOKEN;
   const host = edit ? 'api' : 'apicdn';
-  const url = `https://${sanity.projectId}.${host}.sanity.io/v${sanity.apiVersion}/data/query/${sanity.dataset}?query=${query}&perspective=published${edit ? '&resultSourceMap=withKeyArraySelector' : ''}`;
+  const perspective = edit && token ? 'previewDrafts' : 'published';
+  const url = `https://${sanity.projectId}.${host}.sanity.io/v${sanity.apiVersion}/data/query/${sanity.dataset}?query=${query}&perspective=${perspective}${edit ? '&resultSourceMap=withKeyArraySelector' : ''}`;
   let docs: Any[] = [];
   try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
+    const res = await fetch(url, { signal: AbortSignal.timeout(8000), headers: token ? { Authorization: `Bearer ${token}` } : {} });
     if (res.ok) {
       const body = await res.json();
       docs = body.result ?? [];
