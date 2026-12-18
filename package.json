@@ -5,11 +5,16 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "npm run build:studio && astro build",
+    "build:site": "astro build",
+    "build:studio": "npm --prefix studio install --no-audit --no-fund && npm --prefix studio run build",
+    "studio": "npm --prefix studio run dev",
+    "seed": "node scripts/seed-sanity.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
+    "@astrojs/vercel": "^12.0.2",
     "@fontsource/barlow": "^5.3.1",
     "@fontsource/barlow-condensed": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",

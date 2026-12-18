@@ -2,12 +2,14 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { site, membership } from '../config/site';
+import { metaPixelId } from '../config/site';
+import { getContent } from '../lib/content';
 interface Props { title: string; description?: string; noindex?: boolean }
 const { title, description, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL('/og-image.png', Astro.site).href;
-const offerWindow = { start: membership.foundingStart, end: membership.foundingEnd };
+const { siteSettings: settings } = await getContent();
+const offerWindow = { end: settings.foundingOffer.endDate };
 ---
 <!doctype html>
 <html lang="en">
@@ -17,7 +19,7 @@ const offerWindow = { start: membership.foundingStart, end: membership.foundingE
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="author" content={site.name} />
+    <meta name="author" content={settings.siteName} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonical} />
     <meta property="og:title" content={title} />
@@ -36,15 +38,15 @@ const offerWindow = { start: membership.foundingStart, end: membership.foundingE
         d.classList.add('js');
         var forced = new URLSearchParams(location.search).get('offer');
         var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
-        // The founding offer is promoted from launch until the end of the window.
-        var founding = today <= offerWindow.end;
+        // The founding offer is promoted until its end date (set in the CMS under Site settings).
+        var founding = !!offerWindow.end && today <= offerWindow.end;
         if (forced === 'founding' || forced === 'standard') founding = forced === 'founding';
         d.setAttribute('data-offer', founding ? 'founding' : 'standard');
       })();
     </script>
   </head>
   <body>
-    <script is:inline define:vars={{ pixelId: site.metaPixelId }}>
+    <script is:inline define:vars={{ pixelId: metaPixelId }}>
       !(function (f, b, e, v, n, t, s) {
         if (f.fbq) return;
         n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
@@ -56,12 +58,12 @@ const offerWindow = { start: membership.foundingStart, end: membership.foundingE
       fbq('init', pixelId);
       fbq('track', 'PageView');
     </script>
-    <noscript><img height="1" width="1" style="display:none" alt="" src={`https://www.facebook.com/tr?id=${site.metaPixelId}&ev=PageView&noscript=1`} /></noscript>
+    <noscript><img height="1" width="1" style="display:none" alt="" src={`https://www.facebook.com/tr?id=${metaPixelId}&ev=PageView&noscript=1`} /></noscript>
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:px-4 focus:py-2 focus:rounded-md focus:text-brand-blue focus:font-bold">Skip to content</a>
     <div class="flex min-h-screen flex-col font-sans overflow-x-hidden">
-      <Header />
+      <Header settings={settings} />
       <main id="main" class="flex-1 pt-36 sm:pt-[7.75rem]"><slot /></main>
-      <Footer />
+      <Footer settings={settings} />
     </div>
     <script>
       // Mobile menu

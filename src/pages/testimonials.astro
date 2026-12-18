@@ -2,29 +2,26 @@
 import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
 import YouTube from '../components/YouTube.astro';
-import { testimonialVideos, joinHref } from '../config/site';
+import { getContent } from '../lib/content';
+const { testimonialsPage: c } = await getContent();
 ---
-<Base title="Testimonials | Experience Clinical Mastery | Palm Beach Dental Academy" description="Hear from dentists who have trained with Dr. Farokh Jiveh at Palm Beach Dental Academy.">
+<Base title={c.seoTitle} description={c.seoDescription}>
   <section class="py-24 bg-white border-b">
     <div class="container mx-auto text-center">
-      <h1 class="text-4xl md:text-6xl font-bold uppercase tracking-tight"><span class="text-brand-blue">Testi</span><span class="text-brand-teal">monials</span></h1>
+      <h1 class="text-5xl md:text-6xl text-brand-blue">{c.title}</h1>
     </div>
   </section>
   <section class="py-24 bg-gray-50">
     <div class="container mx-auto max-w-6xl">
-      <div class="mb-24">
-        <h2 class="text-2xl font-bold mb-8 border-b pb-4"><span class="text-brand-blue">2-Day Aesthetic</span> <span class="text-brand-teal">Intensive</span></h2>
-        <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {testimonialVideos.intensive.map((id, i) => <YouTube id={id} title={`Intensive testimonial ${i + 1}`} poster="maxres" class="rounded-xl shadow-lg aspect-video w-full" />)}
+      {(c.groups ?? []).map((g: any) => (
+        <div class="mb-24">
+          <h2 class="text-3xl text-brand-blue mb-8 border-b pb-4">{g.title}</h2>
+          <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {(g.youtubeIds ?? []).map((id: string, i: number) => <YouTube id={id} title={`${g.title} testimonial ${i + 1}`} poster="maxres" class="rounded-xl shadow-lg aspect-video w-full" />)}
+          </div>
         </div>
-      </div>
-      <div class="mb-24">
-        <h2 class="text-2xl font-bold mb-8 border-b pb-4"><span class="text-brand-blue">Dental Photography</span> <span class="text-brand-teal">Class</span></h2>
-        <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {testimonialVideos.photography.map((id, i) => <YouTube id={id} title={`Dental Photography testimonial ${i + 1}`} poster="maxres" class="rounded-xl shadow-lg aspect-video" />)}
-        </div>
-      </div>
-      <div class="text-center"><Button href={joinHref}>Join Our Community</Button></div>
+      ))}
+      <div class="text-center"><Button href={c.buttonLink}>{c.buttonLabel}</Button></div>
     </div>
   </section>
 </Base>

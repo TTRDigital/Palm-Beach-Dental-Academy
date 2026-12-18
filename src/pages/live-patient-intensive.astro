@@ -1,94 +1,58 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
 import Check from '../components/Check.astro';
 import Heading from '../components/Heading.astro';
 import YouTube from '../components/YouTube.astro';
-import heroImg from '../assets/live-patient-training.jpg';
-import smileDesign from '../assets/smile-design.png';
-import photography from '../assets/clinical-photography.jpg';
-import composite from '../assets/direct-composite-veneers.png';
-import bonding from '../assets/bonding-indirect-restorations.png';
-import practiceImg from '../assets/community-dinner.jpg';
-import participant from '../assets/participant-certificate.jpg';
-import { intensive } from '../config/site';
+import Img from '../components/Img.astro';
+import Rich from '../components/Rich.astro';
+import { getContent } from '../lib/content';
 
-const outcomes = [
-  'Perform cosmetic procedures with greater confidence and predictability',
-  'Raise case acceptance through confident, compelling patient communication',
-  'Create an elevated patient experience that sets your practice apart',
-  'Refine your technique by watching live patient treatment up close',
-  'Put workflows in place in your office the following week',
-];
-
-const modules = [
-  { a: 'Smile Design and Preparation', b: 'for Indirect Porcelain Veneers', img: smileDesign, alt: 'Smile design dental proportion diagram', frame: 'aspect-[2/1] bg-black', text: 'Smile design, digital smile simulation, treatment planning, preparation protocols and temporization, using a diagnostic wax-up created from the Digital Smile Design.' },
-  { a: 'Clinical Photography', b: 'and Patient Experience', img: photography, alt: 'Clinical photography session in Dr. Jiveh’s office', frame: 'aspect-[2/1] bg-black', text: 'Clinical and portrait photography with a DSLR camera, plus how office culture, energy and the first visit build trust, case acceptance and retention.' },
-  { a: 'Direct', b: 'Composite Veneers', img: composite, alt: 'Direct composite veneers before and after', frame: 'aspect-[2.4/1] bg-white', text: 'Natural, lifelike composite veneers through artistic layering, cut-back techniques, tinting, staining, contouring and polishing.' },
-  { a: 'Bonding of', b: 'Indirect Restorations', img: bonding, alt: 'Bonding of indirect restorations before and after', frame: 'aspect-[2.4/1] bg-white', text: 'Bonding protocols and restoration delivery, plus a visit to the dental laboratory to see fabrication workflows, material selection and the craftsmanship behind exceptional porcelain.' },
-];
-
-const format = [
-  'Live patient treatment in Dr. Jiveh’s office',
-  'Small-group mentorship and open Q&A',
-  'Laboratory visit',
-  'Practical lectures and treatment planning',
-  'Systems you can use the following week',
-  '1 complimentary month of PBDA Membership ($300 value)',
-];
+const { intensivePage: c } = await getContent();
+const frames = ['aspect-[2/1] bg-black', 'aspect-[2/1] bg-black', 'aspect-[2.4/1] bg-white', 'aspect-[2.4/1] bg-white'];
 
 const eventSchema = {
   '@context': 'https://schema.org',
   '@type': 'EducationEvent',
-  name: '2-Day Live Patient Aesthetic Intensive',
-  startDate: '2027-04-23',
-  endDate: '2027-04-24',
+  name: c.hero.title,
+  description: c.seoDescription,
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
   location: { '@type': 'Place', name: 'Palm Beach Dental Academy', address: { '@type': 'PostalAddress', streetAddress: '11989 Southern Boulevard', addressLocality: 'Royal Palm Beach', addressRegion: 'FL', postalCode: '33411', addressCountry: 'US' } },
   organizer: { '@type': 'Organization', name: 'Palm Beach Dental Academy', url: 'https://www.palmbeachdentalacademy.com' },
-  offers: { '@type': 'Offer', price: '5500', priceCurrency: 'USD', url: 'https://www.palmbeachdentalacademy.com/register' },
 };
 ---
-<Base
-  title="2-Day Live Patient Aesthetic Intensive, April 23–24, 2027 | Palm Beach Dental Academy"
-  description="Spend two days in Dr. Farokh Jiveh’s office and watch real patients treated from diagnosis to final delivery. April 23–24, 2027, Royal Palm Beach, Florida. 18 CE credits. Limited to 5–6 doctors."
->
+<Base title={c.seoTitle} description={c.seoDescription}>
   <script type="application/ld+json" set:html={JSON.stringify(eventSchema)} />
 
   <!-- Hero -->
   <section class="relative min-h-[70vh] flex items-center justify-center overflow-hidden bg-black">
     <div class="absolute inset-0 z-0">
-      <Image src={heroImg} alt="" widths={[640, 1024, 1600, 2046]} sizes="100vw" loading="eager" fetchpriority="high" class="w-full h-full object-cover object-center" />
+      <Img image={c.hero.image} alt="" widths={[640, 1024, 1600, 2046]} sizes="100vw" eager class="w-full h-full object-cover object-center" />
       <div class="absolute inset-0 bg-gradient-to-b from-black/75 via-black/55 to-black/45"></div>
     </div>
     <div class="container relative z-10 mx-auto text-center">
       <div class="w-full max-w-5xl mx-auto py-20">
-        <p class="text-sm md:text-base font-bold uppercase tracking-widest text-white mb-5">Live Patient Training · 18 CE Credits</p>
-        <h1 class="text-5xl md:text-7xl text-white mb-6">The 2-Day Live Patient<br />Aesthetic Intensive</h1>
-        <p class="text-lg md:text-xl lg:text-2xl max-w-3xl mx-auto mb-6 text-white font-medium">Spend two days in Dr. Farokh Jiveh’s office and watch real patients treated from diagnosis to final delivery. Learn the cosmetic techniques, patient communication and office culture behind a fee-for-service practice that thrives.</p>
-        <p class="text-white font-bold text-lg md:text-xl mb-10 [text-shadow:0_2px_8px_rgba(0,0,0,.5)]">{intensive.datesLong} · {intensive.location} · {intensive.seats}</p>
-        <Button href="/register" variant="white">Register Now</Button>
+        <p class="text-sm md:text-base font-bold uppercase tracking-widest text-white mb-5">{c.hero.eyebrow}</p>
+        <h1 class="text-5xl md:text-7xl text-white mb-6 max-w-4xl mx-auto">{c.hero.title}</h1>
+        <p class="text-lg md:text-xl lg:text-2xl max-w-3xl mx-auto mb-6 text-white font-medium">{c.hero.subheadline}</p>
+        <p class="text-white font-bold text-lg md:text-xl mb-10 [text-shadow:0_2px_8px_rgba(0,0,0,.5)]">{c.hero.detailsLine}</p>
+        <Button href="/register" variant="white">{c.hero.buttonLabel}</Button>
       </div>
     </div>
   </section>
 
   <!-- Intro + video -->
   <section class="py-20 bg-white">
-    <div class="container mx-auto max-w-[1440px]">
+    <div class="container mx-auto">
       <div class="grid lg:grid-cols-[1fr_1.2fr] gap-10 lg:gap-16 items-center">
         <div class="max-w-xl">
-          <h2 class="text-3xl md:text-4xl font-bold mb-6 leading-tight">
-            <span class="text-brand-blue">Most CE courses teach techniques.</span>{' '}
-            <span class="text-brand-teal">This one shows you how an exceptional practice runs.</span>
-          </h2>
+          <h2 class="text-3xl md:text-4xl text-brand-blue mb-6">{c.intro.title}</h2>
           <div class="text-base md:text-lg text-gray-700 space-y-4">
-            <p>For two days you join Dr. Jiveh in his own office, with his own patients. You see every step, from the first consultation and smile design to preparation, bonding and delivery. And you can ask questions the whole way through.</p>
-            <p>With more than 25 years in clinical practice, Dr. Jiveh blends technical excellence with patient psychology, communication and culture, because long-term success depends on far more than clinical skill alone.</p>
+            {(c.intro.paragraphs ?? []).map((p: string) => <p>{p}</p>)}
           </div>
         </div>
-        <div class="relative isolate" data-reveal>
-                    <YouTube id={intensive.heroVideoId} title="Why Dentists Fly Across the Country for This Hands-On Cosmetic Dentistry Course" poster="maxres" class="rounded-xl aspect-video w-full" />
+        <div data-reveal>
+          <YouTube id={c.intro.youtubeId} title={c.intro.videoTitle} poster="maxres" class="rounded-xl aspect-video w-full" />
         </div>
       </div>
     </div>
@@ -99,13 +63,13 @@ const eventSchema = {
     <div class="container mx-auto max-w-6xl">
       <div class="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
         <div data-reveal>
-          <Image src={practiceImg} alt="Intensive participants with Dr. Jiveh" widths={[480, 768, 1100]} sizes="(min-width: 768px) 540px, 100vw" class="rounded-xl w-full aspect-[4/3] object-cover" />
+          <Img image={c.outcomes.image} sizes="(min-width: 768px) 540px, 100vw" class="rounded-xl w-full aspect-[4/3] object-cover" />
         </div>
         <div>
-          <Heading a="You will leave" b="able to:" class="text-3xl md:text-4xl font-bold leading-tight mb-8" />
+          <Heading a={c.outcomes.title} class="text-3xl md:text-4xl mb-8" />
           <ul class="grid gap-4">
-            {outcomes.map((o) => (
-              <li class="flex items-start gap-3"><Check size={24} class="mt-0.5" /><span class="text-lg font-medium text-brand-blue">{o}</span></li>
+            {(c.outcomes.items ?? []).map((o: string) => (
+              <li class="flex items-start gap-3"><Check size={22} class="mt-0.5" /><span class="text-lg font-medium text-brand-blue">{o}</span></li>
             ))}
           </ul>
         </div>
@@ -117,22 +81,22 @@ const eventSchema = {
   <section class="py-24 bg-white" id="modules">
     <div class="container mx-auto">
       <div class="text-center mb-16">
-        <Heading a="What you’ll learn" b="over two days" class="text-3xl md:text-5xl font-bold leading-tight" />
+        <Heading a={c.modules.title} />
       </div>
       <div class="grid md:grid-cols-2 gap-8 lg:gap-10 max-w-7xl mx-auto">
-        {modules.map((m) => (
-          <article class="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 flex flex-col h-full hover:shadow-md transition-shadow" data-reveal>
-            <div class={`overflow-hidden ${m.frame}`}>
-              <Image src={m.img} alt={m.alt} widths={[480, 768, 1100]} sizes="(min-width: 768px) 640px, 100vw" class="w-full h-full object-cover object-center" />
+        {(c.modules.items ?? []).map((m: any, i: number) => (
+          <article class="bg-white rounded-xl overflow-hidden border border-gray-200 flex flex-col h-full" data-reveal>
+            <div class={`overflow-hidden ${frames[i] ?? frames[0]}`}>
+              <Img image={m.image} sizes="(min-width: 768px) 640px, 100vw" class="w-full h-full object-cover object-center" />
             </div>
             <div class="p-8 flex-1">
-              <h3 class="text-2xl font-bold mb-4 leading-tight"><span class="text-brand-blue">{m.a}</span><br /><span class="text-brand-teal">{m.b}</span></h3>
+              <h3 class="text-2xl font-bold mb-4 leading-tight text-brand-blue">{m.title}{m.subtitle && <><br />{m.subtitle}</>}</h3>
               <p class="text-gray-700 leading-relaxed">{m.text}</p>
             </div>
           </article>
         ))}
       </div>
-      <div class="text-center mt-16"><Button href="/register">Register Now</Button></div>
+      <div class="text-center mt-16"><Button href="/register">{c.modules.buttonLabel}</Button></div>
     </div>
   </section>
 
@@ -140,16 +104,16 @@ const eventSchema = {
   <section class="py-24 bg-gray-50">
     <div class="container mx-auto max-w-5xl">
       <div class="text-center mb-12 md:mb-16">
-        <Heading a="A boutique" b="learning experience" class="text-3xl md:text-5xl font-bold leading-tight mb-6" />
-        <p class="text-lg text-gray-700 max-w-2xl mx-auto">The Intensive is limited to 5–6 doctors, so every participant gets individual attention and a clear view of the work.</p>
+        <Heading a={c.format.title} class="text-4xl md:text-5xl mb-6" />
+        <p class="text-lg text-gray-700 max-w-2xl mx-auto">{c.format.intro}</p>
       </div>
       <div class="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
         <div data-reveal>
-          <Image src={participant} alt="An Intensive participant receiving her certificate from Dr. Jiveh" widths={[480, 768, 1100]} sizes="(min-width: 768px) 460px, 100vw" class="rounded-xl shadow-xl w-full aspect-square object-cover" />
+          <Img image={c.format.image} sizes="(min-width: 768px) 460px, 100vw" class="rounded-xl w-full aspect-square object-cover" />
         </div>
         <ul class="space-y-6">
-          {format.map((f) => (
-            <li class="flex items-center gap-4"><Check size={28} /><span class="text-xl font-medium text-brand-blue">{f}</span></li>
+          {(c.format.items ?? []).map((f: string) => (
+            <li class="flex items-center gap-4"><Check size={24} /><span class="text-xl font-medium text-brand-blue">{f}</span></li>
           ))}
         </ul>
       </div>
@@ -160,9 +124,9 @@ const eventSchema = {
   <section class="py-16 bg-white">
     <div class="container mx-auto max-w-6xl">
       <div class="bg-brand-blue rounded-xl px-8 py-12 md:px-16 md:py-16 text-center">
-        <h2 class="text-3xl md:text-5xl font-black text-white uppercase tracking-tight mb-6 leading-tight">Keep learning all year</h2>
-        <p class="text-base md:text-lg text-white/95 max-w-2xl mx-auto mb-8">Two days builds the foundation, and your registration includes your first month of the PBDA Membership free. The membership keeps you growing: monthly live case discussions, a private community for your cases and questions, and ongoing mentorship from Dr. Jiveh.</p>
-        <Button href="/" variant="white">Explore the Membership</Button>
+        <h2 class="text-4xl md:text-5xl text-white mb-6">{c.membershipBridge.title}</h2>
+        <p class="text-base md:text-lg text-white/95 max-w-2xl mx-auto mb-8">{c.membershipBridge.text}</p>
+        <Button href={c.membershipBridge.buttonLink} variant="white">{c.membershipBridge.buttonLabel}</Button>
       </div>
     </div>
   </section>
@@ -170,18 +134,18 @@ const eventSchema = {
   <!-- Tuition -->
   <section class="py-24 bg-white" id="tuition">
     <div class="container mx-auto max-w-6xl text-center">
-      <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-lg border border-gray-100 p-8 md:p-12 mb-16">
-        <Heading a="Tuition and" b="registration" class="text-3xl md:text-4xl font-bold leading-tight mb-6" />
-        <p class="text-5xl md:text-6xl font-black text-brand-blue mb-6">{intensive.tuition}</p>
+      <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-lg border border-gray-200 p-8 md:p-12 mb-16">
+        <Heading a={c.tuition.title} class="text-3xl md:text-4xl mb-6" />
+        <p class="display text-6xl md:text-7xl text-brand-blue mb-6">{c.tuition.price}</p>
         <ul class="grid sm:grid-cols-2 gap-x-8 gap-y-3 text-left max-w-xl mx-auto mb-8">
-          {[intensive.ce, intensive.datesLong, intensive.seats, 'Includes 1 month of PBDA Membership'].map((item) => (
+          {(c.tuition.details ?? []).map((item: string) => (
             <li class="flex items-start gap-3"><Check class="mt-0.5" /><span class="text-base md:text-lg font-medium text-gray-700">{item}</span></li>
           ))}
         </ul>
-        <Button href="/register">Register Now</Button>
+        <Button href="/register">{c.tuition.buttonLabel}</Button>
       </div>
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6 max-w-7xl mx-auto">
-        {intensive.shortVideoIds.map((id, i) => (
+        {(c.tuition.shortVideoYoutubeIds ?? []).map((id: string, i: number) => (
           <YouTube id={id} title={`Intensive video ${i + 1}`} poster="vertical" class="rounded-xl shadow-lg aspect-[9/16]" />
         ))}
       </div>
@@ -190,8 +154,8 @@ const eventSchema = {
 
   <!-- Cross-sell -->
   <section class="py-16 bg-gray-50 border-t">
-    <div class="container mx-auto max-w-3xl text-center">
-      <p class="text-xl md:text-2xl font-bold text-brand-blue leading-snug">Can’t make these dates? <a href="/" class="text-brand-teal underline underline-offset-4 hover:opacity-80">Join the PBDA Membership</a>, or <a href="/one-on-one" class="text-brand-teal underline underline-offset-4 hover:opacity-80">book a One on One consultation</a> for help with a specific case.</p>
+    <div class="container mx-auto max-w-3xl text-center text-xl md:text-2xl font-bold text-brand-blue leading-snug space-y-3">
+      <Rich blocks={c.crossSell} linkClass="text-brand-teal underline underline-offset-4 hover:opacity-80" />
     </div>
   </section>
 </Base>
