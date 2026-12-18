@@ -11,7 +11,6 @@ export default defineConfig({
   title: 'Palm Beach Dental Academy',
   projectId: 'kzm0bb3d',
   dataset: 'production',
-  basePath: '/studio',
   plugins: [
     structureTool({
       structure: (S) =>
