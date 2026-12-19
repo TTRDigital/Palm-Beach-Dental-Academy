@@ -1,0 +1,38 @@
+---
+// Renders Sanity rich text: paragraphs, bullet lists, bold, italic and links.
+interface Props { blocks: any[]; linkClass?: string }
+const { blocks = [], linkClass = 'font-semibold text-brand-teal underline underline-offset-2 hover:text-brand-blue' } = Astro.props;
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const safeHref = (h: string) => (/^(https?:|mailto:|tel:|\/|#)/i.test(h ?? '') ? h : '#');
+function inline(block: any) {
+  return (block.children ?? []).map((c: any) => {
+    let out = esc(c.text ?? '').replace(/\n/g, '<br />');
+    for (const mark of c.marks ?? []) {
+      if (mark === 'strong') out = `<strong>${out}</strong>`;
+      else if (mark === 'em') out = `<em>${out}</em>`;
+      else {
+        const def = (block.markDefs ?? []).find((d: any) => d._key === mark);
+        if (def?.href) {
+          const ext = /^https?:/i.test(def.href);
+          out = `<a href="${esc(safeHref(def.href))}" class="${linkClass}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ''}>${out}</a>`;
+        }
+      }
+    }
+    return out;
+  }).join('');
+}
+let html = '';
+let inList = false;
+for (const b of blocks) {
+  if (b._type !== 'block') continue;
+  if (b.listItem) {
+    if (!inList) { html += '<ul class="list-disc pl-6 space-y-3">'; inList = true; }
+    html += `<li>${inline(b)}</li>`;
+  } else {
+    if (inList) { html += '</ul>'; inList = false; }
+    html += `<p>${inline(b)}</p>`;
+  }
+}
+if (inList) html += '</ul>';
+---
+<Fragment set:html={html} />

@@ -1,83 +1,24 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
 import Check from '../components/Check.astro';
 import Heading from '../components/Heading.astro';
 import YouTube from '../components/YouTube.astro';
-import heroImg from '../assets/virtual-case-discussion.png';
-import communityImg from '../assets/community-dinner.jpg';
-import portrait from '../assets/dr-farokh-jiveh.jpg';
-import intensiveImg from '../assets/live-patient-training.jpg';
-import oneOnOneImg from '../assets/one-on-one-consultation.png';
-import { membership, intensive, oneOnOne, joinHref, checkoutOrEmail } from '../config/site';
+import Img from '../components/Img.astro';
+import { getContent, checkoutOrEmail } from '../lib/content';
 
-const includes = [
-  { title: 'Comprehensive Treatment Planning', text: 'Bring your cases, explore treatment options and leave with a clear direction for complex restorative and cosmetic cases.' },
-  { title: 'Monthly Live Case Discussions', text: 'Join live virtual case presentations each month, with interactive discussion and collaborative learning.' },
-  { title: 'Patient Communication and Case Acceptance', text: 'Understand the psychology behind patient decisions. Learn to build trust, communicate value and present comprehensive treatment with confidence.' },
-  { title: 'Complicated Dentistry Made Simple', text: 'Build practical approaches to cosmetic dentistry, smile design, direct and indirect veneers, and full-mouth rehabilitation.' },
-  { title: 'Private Mentorship Community', text: 'Connect with like-minded dentists, get guidance on everyday clinical and practice challenges, and grow together in a positive, supportive environment.' },
-];
-
-const steps = [
-  { title: 'Join', text: 'Become a member and get access to the private member platform.' },
-  { title: 'Share', text: 'Post your cases, questions and wins. Submit cases for the monthly review.' },
-  { title: 'Learn live', text: 'Join the monthly virtual case discussions with Dr. Jiveh and fellow members.' },
-  { title: 'Apply', text: 'Take clear plans and stronger communication back to your own patients.' },
-];
-
-const philosophy = ['Competence creates confidence.', 'Confidence inspires trust.', 'Trust drives case acceptance.'];
-
-const credentials = [
-  'Former President of the Florida Academy of Cosmetic Dentistry',
-  'More than 25 years of clinical experience and 15 years of teaching',
-  'More than 25 years running a successful fee-for-service practice',
-  'A case acceptance rate approaching 100% in his own practice for many years',
-];
-
-const audience = [
-  'Treatment plan comprehensive cases with greater confidence',
-  'Perform more advanced cosmetic dentistry',
-  'Communicate better and raise case acceptance',
-  'Feel less uncertain when treating complex cases',
-  'Learn from an experienced mentor inside a supportive community',
-];
-
-const foundingRows = [
-  ['12 months of membership', '$3,600 value'],
-  ['3 complimentary months', '$900 value'],
-  ['E-learning course: Single-Tooth Direct Composite Restorations and Veneers', '$199 value'],
-];
-
-const testimonials = [
-  { id: 'DnofRq7sP0s', name: 'Dr. Adel Al-Sakkal' },
-  { id: 'WDMwxEmePCM', name: 'Dr. Justin Hosseini' },
-  { id: 'Q-SQjDAYb3M', name: 'Dr. Katia Strong' },
-];
-
-const faqs = [
-  ['Do I need advanced experience in cosmetic dentistry?', 'No. The community welcomes dentists at every stage of their career.'],
-  ['Can I submit my own cases for discussion?', 'Yes. Discussing your own cases and challenges is the heart of the community.'],
-  ['Is this a Facebook group?', 'No. It is a private professional community built for open, respectful and constructive discussion.'],
-  ['How often are the live discussions?', 'Once a month, online, so you can join from anywhere.'],
-  ['Is there a monthly payment option?', `No. Membership is offered on an annual basis only, at ${membership.price}.`],
-  ['How does my membership renew?', 'After your first membership period, it renews each year unless you cancel at least 30 days before your renewal date. Founding members’ first renewal comes after 15 months.'],
-];
-
-const foundingHref = checkoutOrEmail(membership.foundingCheckoutUrl, 'Founding membership');
-const standardHref = checkoutOrEmail(membership.standardCheckoutUrl, 'PBDA membership');
-
+const { homePage: c, siteSettings: s } = await getContent();
+const joinHref = s.navigationButton.href;
+const price = s.membership.price;
+const foundingHref = checkoutOrEmail(s.membership.foundingCheckoutUrl, s.email, 'Founding membership');
+const standardHref = checkoutOrEmail(s.membership.standardCheckoutUrl, s.email, 'PBDA membership');
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  mainEntity: (c.faq.items ?? []).map((f: any) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
 };
 ---
-<Base
-  title="Palm Beach Dental Academy | Private Mentorship Community for Dentists with Dr. Farokh Jiveh"
-  description="Bring your cases, get direct guidance from Dr. Farokh Jiveh, and grow your cosmetic and restorative dentistry in a private, judgment-free community. Annual membership."
->
+<Base title={c.seoTitle} description={c.seoDescription}>
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
   <!-- 1. Hero -->
@@ -85,17 +26,19 @@ const faqSchema = {
     <div class="container mx-auto">
       <div class="grid lg:grid-cols-2 gap-10 lg:gap-20 items-center">
         <div>
-          <p class="text-xs font-bold uppercase tracking-[0.2em] mb-4 text-brand-teal">Palm Beach Dental Academy Membership</p>
-          <h1 class="text-5xl sm:text-6xl text-brand-blue">Bring your cases. Bring your questions. Leave with confidence.</h1>
+          <p class="text-xs font-bold uppercase tracking-[0.2em] mb-4 text-brand-teal">{c.hero.eyebrow}</p>
+          <h1 class="text-5xl sm:text-6xl text-brand-blue">{c.hero.title}</h1>
           <div class="h-1 w-14 rounded-full bg-brand-gradient my-6"></div>
-          <p class="text-lg text-gray-900 max-w-md mb-5">A private mentorship community where dentists plan real cases, sharpen their cosmetic skills and learn to present treatment with confidence, guided by Dr. Farokh Jiveh.</p>
-          <p class="text-sm font-semibold text-brand-teal mb-7">Live Patient Training. Cosmetic Excellence. Case Acceptance.</p>
+          <p class="text-lg text-gray-900 max-w-md mb-5">{c.hero.subheadline}</p>
+          <p class="text-sm font-semibold text-brand-teal mb-7">{c.hero.supportLine}</p>
           <div class="flex flex-col sm:flex-row sm:items-center gap-4">
-            <Button href={joinHref}>Join Our Community</Button>
-            <p data-offer-only="founding" class="text-sm text-gray-600 max-w-[15rem]">2027 Founding Member Special: 15 months for the price of 12.</p>
+            <Button href={joinHref}>{c.hero.buttonLabel}</Button>
+            <p data-offer-only="founding" class="text-sm text-gray-600 max-w-[15rem]">{c.hero.foundingNote}</p>
           </div>
         </div>
-        <Image src={heroImg} alt="Dr. Jiveh presenting a case to member dentists in a live virtual discussion" widths={[480, 768, 1100, 1536]} sizes="(min-width: 1024px) 560px, 100vw" loading="eager" fetchpriority="high" class="rounded-xl w-full aspect-[8/9] max-lg:aspect-[4/3] object-cover" />
+        <div class="rounded-xl overflow-hidden">
+          <Img image={c.hero.image} widths={[480, 768, 1100, 1536]} sizes="(min-width: 1024px) 560px, 100vw" eager class="w-full aspect-[5/4] max-lg:aspect-[4/3] object-cover scale-[1.08] origin-top" />
+        </div>
       </div>
     </div>
   </section>
@@ -104,10 +47,10 @@ const faqSchema = {
   <section class="py-16 md:py-20 bg-gray-50">
     <div class="container mx-auto">
       <div class="grid lg:grid-cols-[1.35fr_1fr] gap-10 lg:gap-14 items-center">
-        <YouTube id={intensive.heroVideoId} title="Why Dentists Fly Across the Country for This Hands-On Cosmetic Dentistry Course" poster="maxres" class="rounded-xl bg-brand-blue aspect-video w-full" />
+        <YouTube id={c.video.youtubeId} title={c.video.videoTitle} poster="maxres" class="rounded-xl bg-brand-blue aspect-video w-full" />
         <div>
-          <h2 class="text-4xl text-brand-blue mb-4">More than dental education. A community committed to your success.</h2>
-          <p class="text-gray-900">Join a private, supportive group of dentists who are advancing their clinical skills, mastering treatment planning, improving patient communication and growing their practices with confidence.</p>
+          <h2 class="text-4xl text-brand-blue mb-4">{c.video.title}</h2>
+          <p class="text-gray-900">{c.video.text}</p>
         </div>
       </div>
     </div>
@@ -118,16 +61,14 @@ const faqSchema = {
     <div class="container mx-auto">
       <div class="grid lg:grid-cols-[1.2fr_1fr] gap-10 lg:gap-16 items-start">
         <div>
-          <Heading eyebrow="Why it matters" a="You don’t have to figure it out alone" class="text-4xl md:text-5xl mb-5" />
+          <Heading eyebrow={c.problem.eyebrow} a={c.problem.title} class="text-4xl md:text-5xl mb-5" />
           <div class="space-y-4 text-gray-900">
-            <p>A patient sits in your chair with a case you would love to treat. But where do you start? Which options do you offer? And how do you present a plan that may be worth tens of thousands of dollars without the patient walking away?</p>
-            <p>Most dentists face that moment alone, or post it in a crowded Facebook group and hope for a useful answer.</p>
-            <p>Palm Beach Dental Academy is different. It is a private, close-knit community where you can share your cases, ask any question and talk through your challenges without fear of judgment or criticism.</p>
+            {(c.problem.paragraphs ?? []).map((p: string) => <p>{p}</p>)}
           </div>
-          <p class="mt-5 text-xl md:text-2xl font-bold leading-snug text-brand-teal">No egos. No judgment. Just genuine mentorship and mutual support.</p>
+          <p class="mt-5 text-xl md:text-2xl font-bold leading-snug text-brand-teal">{c.problem.highlight}</p>
         </div>
         <div data-reveal>
-          <Image src={communityImg} alt="Member dentists together with Dr. Jiveh" widths={[480, 768, 1100]} sizes="(min-width: 1024px) 480px, 100vw" class="rounded-xl w-full aspect-[4/3] object-cover" />
+          <Img image={c.problem.image} sizes="(min-width: 1024px) 480px, 100vw" class="rounded-xl w-full aspect-[4/3] object-cover" />
         </div>
       </div>
     </div>
@@ -137,21 +78,21 @@ const faqSchema = {
   <section class="py-16 md:py-24 bg-gray-50">
     <div class="container mx-auto">
       <div class="text-center mb-10">
-        <Heading eyebrow="Membership" a="What your membership includes" />
+        <Heading eyebrow={c.includes.eyebrow} a={c.includes.title} />
       </div>
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {includes.map((item, i) => (
+        {(c.includes.cards ?? []).map((item: any, i: number) => (
           <div class="bg-white rounded-xl p-7" data-reveal>
-            <p class="display text-4xl text-brand-sky mb-2" aria-hidden="true">0{i + 1}</p>
+            <p class="display text-4xl text-brand-sky mb-2" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
             <h3 class="text-lg font-bold text-brand-blue mb-3 leading-snug">{item.title}</h3>
             <p class="text-[15px] text-gray-900 leading-relaxed">{item.text}</p>
           </div>
         ))}
         <div class="bg-brand-blue rounded-xl p-7 text-white" data-reveal>
-          <p class="text-xs font-bold uppercase tracking-[0.2em] text-brand-cyan mb-3">Every month</p>
-          <h3 class="display text-3xl mb-3">Case of the Month</h3>
-          <p class="text-[15px] leading-relaxed mb-3">Each month, Dr. Jiveh selects one member case for an in-depth review, from diagnosis and treatment planning to execution and patient presentation.</p>
-          <p class="text-[13px] text-white/85 leading-relaxed">To be considered, submit complete X-rays, scans, clinical photographs, patient history, relevant records and signed patient consent. Submission does not guarantee selection.</p>
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-brand-cyan mb-3">{c.includes.caseOfTheMonth.eyebrow}</p>
+          <h3 class="display text-3xl mb-3">{c.includes.caseOfTheMonth.title}</h3>
+          <p class="text-[15px] leading-relaxed mb-3">{c.includes.caseOfTheMonth.text}</p>
+          <p class="text-[13px] text-white/85 leading-relaxed">{c.includes.caseOfTheMonth.note}</p>
         </div>
       </div>
     </div>
@@ -161,10 +102,10 @@ const faqSchema = {
   <section class="py-16 md:py-24 bg-white">
     <div class="container mx-auto">
       <div class="text-center mb-12">
-        <Heading eyebrow="How it works" a="Four steps to clearer cases" />
+        <Heading eyebrow={c.howItWorks.eyebrow} a={c.howItWorks.title} />
       </div>
       <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-        {steps.map((step, i) => (
+        {(c.howItWorks.steps ?? []).map((step: any, i: number) => (
           <li data-reveal>
             <span class="flex items-center justify-center w-11 h-11 rounded-full bg-brand-blue text-white font-bold text-lg mb-5">{i + 1}</span>
             <h3 class="text-xl font-bold text-brand-blue mb-3">{step.title}</h3>
@@ -180,14 +121,14 @@ const faqSchema = {
     <div class="container mx-auto">
       <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
         <div>
-          <p class="text-xs font-bold uppercase tracking-[0.2em] mb-4 text-brand-cyan">Our philosophy</p>
-          <h2 class="text-4xl md:text-5xl mb-5">Beyond clinical dentistry</h2>
-          <p class="text-white/95">Success in dentistry goes far beyond clinical ability. It is also about how you communicate, how you present treatment and how you make your patients feel. Our community bridges the gap between clinical knowledge, patient psychology and professional confidence.</p>
+          <p class="text-xs font-bold uppercase tracking-[0.2em] mb-4 text-brand-cyan">{c.philosophy.eyebrow}</p>
+          <h2 class="text-4xl md:text-5xl mb-5">{c.philosophy.title}</h2>
+          <p class="text-white/95">{c.philosophy.text}</p>
         </div>
         <ol class="divide-y divide-white/15">
-          {philosophy.map((line, i) => (
+          {(c.philosophy.lines ?? []).map((line: string, i: number) => (
             <li class="flex items-baseline gap-6 py-4">
-              <span class="display text-4xl md:text-5xl text-brand-cyan" aria-hidden="true">0{i + 1}</span>
+              <span class="display text-4xl md:text-5xl text-brand-cyan" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <span class="font-display font-bold text-2xl md:text-3xl leading-tight">{line}</span>
             </li>
           ))}
@@ -201,20 +142,20 @@ const faqSchema = {
     <div class="container mx-auto">
       <div class="grid md:grid-cols-[minmax(0,340px)_1fr] gap-10 lg:gap-16 items-center">
         <div class="rounded-full p-2.5 bg-brand-gradient-diagonal max-w-[340px] w-full mx-auto" data-reveal>
-          <Image src={portrait} alt="Dr. Farokh Jiveh" widths={[340, 680]} sizes="340px" class="rounded-full border-4 border-white bg-white w-full aspect-square object-cover object-top" />
+          <Img image={c.mentor.image} widths={[340, 680]} sizes="340px" class="rounded-full border-4 border-white bg-white w-full aspect-square object-cover object-top" />
         </div>
         <div>
-          <Heading eyebrow="Meet your mentor" a="Dr. Farokh Jiveh" class="text-4xl md:text-5xl mb-3" />
-          <p class="font-semibold text-brand-teal mb-5">Founder and Clinical Director, Palm Beach Dental Academy</p>
+          <Heading eyebrow={c.mentor.eyebrow} a={c.mentor.name} class="text-4xl md:text-5xl mb-3" />
+          <p class="font-semibold text-brand-teal mb-5">{c.mentor.role}</p>
           <ul class="grid gap-2.5 mb-5">
-            {credentials.map((c) => (
-              <li class="flex items-start gap-3"><Check size={18} class="mt-1" /><span class="text-gray-900">{c}</span></li>
+            {(c.mentor.credentials ?? []).map((x: string) => (
+              <li class="flex items-start gap-3"><Check size={18} class="mt-1" /><span class="text-gray-900">{x}</span></li>
             ))}
           </ul>
-          <p class="text-gray-900 mb-6">Dr. Jiveh’s passion is making complicated dentistry simple, and giving doctors the clinical knowledge, communication skills and confidence to deliver exceptional patient care.</p>
+          <p class="text-gray-900 mb-6">{c.mentor.text}</p>
           <figure class="rounded-xl bg-gray-50 p-6">
-            <blockquote class="text-xl md:text-2xl font-bold text-brand-blue leading-snug">“I’m not here to show you how much I know. I’m here to help you become the best dentist you can be.”</blockquote>
-            <figcaption class="mt-3 text-sm font-semibold text-brand-teal">Dr. Farokh Jiveh</figcaption>
+            <blockquote class="text-xl md:text-2xl font-bold text-brand-blue leading-snug">{c.mentor.quote}</blockquote>
+            <figcaption class="mt-3 text-sm font-semibold text-brand-teal">{c.mentor.quoteBy}</figcaption>
           </figure>
         </div>
       </div>
@@ -226,11 +167,11 @@ const faqSchema = {
     <div class="container mx-auto">
       <div class="grid lg:grid-cols-[1fr_1.2fr] gap-10 lg:gap-16 items-start">
         <div>
-          <Heading eyebrow="Who it’s for" a="Who is this community for?" class="text-4xl md:text-5xl mb-4" />
-          <p class="text-gray-900">Dentists at every experience level who want to:</p>
+          <Heading eyebrow={c.whoItsFor.eyebrow} a={c.whoItsFor.title} class="text-4xl md:text-5xl mb-4" />
+          <p class="text-gray-900">{c.whoItsFor.intro}</p>
         </div>
         <ul class="grid gap-3">
-          {audience.map((a) => (
+          {(c.whoItsFor.items ?? []).map((a: string) => (
             <li class="flex items-center gap-4 bg-white rounded-xl px-5 py-4"><Check size={18} /><span class="text-gray-900">{a}</span></li>
           ))}
         </ul>
@@ -242,15 +183,15 @@ const faqSchema = {
   <section class="py-16 md:py-24 bg-white">
     <div class="container mx-auto">
       <div class="text-center mb-10">
-        <Heading eyebrow="Testimonials" a="What dentists say about learning with Dr. Jiveh" />
+        <Heading eyebrow={c.testimonials.eyebrow} a={c.testimonials.title} />
       </div>
       <div class="grid md:grid-cols-3 gap-5">
-        {testimonials.map((t) => (
+        {(c.testimonials.items ?? []).map((t: any) => (
           <figure class="bg-gray-50 rounded-xl p-5">
-            <YouTube id={t.id} title={`Testimonial from ${t.name}`} poster="maxres" class="rounded-lg aspect-video w-full mb-4" />
+            <YouTube id={t.youtubeId} title={`Testimonial from ${t.name}`} poster="maxres" class="rounded-lg aspect-video w-full mb-4" />
             <figcaption>
               <p class="font-bold text-brand-blue">{t.name}</p>
-              <p class="text-sm text-gray-600">Intensive participant</p>
+              <p class="text-sm text-gray-600">{t.label}</p>
             </figcaption>
           </figure>
         ))}
@@ -262,46 +203,46 @@ const faqSchema = {
   <section id="join" class="py-16 md:py-24 bg-gray-50">
     <div class="container mx-auto max-w-5xl">
       <div class="text-center mb-10">
-        <Heading eyebrow="Membership investment" a="Choose your start" />
-        <p class="mt-3 text-gray-600">Imagine what just one additional accepted cosmetic case could mean for your practice.</p>
+        <Heading eyebrow={c.pricing.eyebrow} a={c.pricing.title} />
+        <p class="mt-3 text-gray-600">{c.pricing.subtitle}</p>
       </div>
       <div class="grid lg:grid-cols-[1.2fr_1fr] gap-5 items-stretch justify-center">
-        <!-- Founding offer: removable block, hidden automatically after March 31, 2027 (see src/config/site.ts) -->
+        <!-- Founding offer: hidden automatically after the end date set in Site settings -->
         <div data-offer-only="founding" class="bg-white rounded-xl overflow-hidden flex flex-col shadow-sm">
           <div class="h-1.5 bg-brand-gradient"></div>
           <div class="p-7 md:p-8 flex flex-col flex-1">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-              <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">2027 Founding Member Special</h3>
-              <span class="rounded-full bg-brand-blue text-white text-xs font-bold px-4 py-1.5">January 1 to March 31, 2027</span>
+              <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">{c.pricing.founding.label}</h3>
+              <span class="rounded-full bg-brand-blue text-white text-xs font-bold px-4 py-1.5">{c.pricing.founding.dateBadge}</span>
             </div>
             <p class="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-5">
-              <span class="display text-6xl md:text-7xl text-brand-blue">{membership.price}</span>
-              <span class="text-lg font-bold text-brand-teal">15 months for the price of 12</span>
+              <span class="display text-6xl md:text-7xl text-brand-blue">{price}</span>
+              <span class="text-lg font-bold text-brand-teal">{c.pricing.founding.tagline}</span>
             </p>
             <table class="w-full text-left text-[15px] mb-4">
               <thead class="sr-only"><tr><th>Included</th><th>Value</th></tr></thead>
               <tbody class="divide-y divide-gray-200 border-y border-gray-200">
-                {foundingRows.map(([label, value]) => (
-                  <tr><td class="py-3 pr-4 text-gray-900">{label}</td><td class="py-3 text-right text-gray-600 whitespace-nowrap">{value}</td></tr>
+                {(c.pricing.founding.rows ?? []).map((r: any) => (
+                  <tr><td class="py-3 pr-4 text-gray-900">{r.label}</td><td class="py-3 text-right text-gray-600 whitespace-nowrap">{r.value}</td></tr>
                 ))}
               </tbody>
               <tfoot>
-                <tr><td class="pt-3 pr-4 font-bold text-brand-blue">Total value</td><td class="pt-3 text-right font-bold text-brand-blue">$4,699</td></tr>
+                <tr><td class="pt-3 pr-4 font-bold text-brand-blue">{c.pricing.founding.totalLabel}</td><td class="pt-3 text-right font-bold text-brand-blue">{c.pricing.founding.totalValue}</td></tr>
               </tfoot>
             </table>
-            <p class="font-bold text-brand-teal mb-6">You receive $1,099 in complimentary benefits.</p>
-            <div class="mt-auto"><Button href={foundingHref} external class="w-full sm:w-auto">Become a Founding Member</Button></div>
+            <p class="font-bold text-brand-teal mb-6">{c.pricing.founding.note}</p>
+            <div class="mt-auto"><Button href={foundingHref} external class="w-full sm:w-auto">{c.pricing.founding.buttonLabel}</Button></div>
           </div>
         </div>
         <div class="bg-white rounded-xl p-7 md:p-8 flex flex-col w-full max-w-xl mx-auto shadow-sm">
-          <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal mb-5">Standard membership</h3>
-          <p class="display text-5xl md:text-6xl text-brand-blue mb-3">{membership.price}</p>
-          <p data-offer-only="founding" class="text-sm text-gray-600 mb-4">Per year, billed annually. After March 31, 2027.</p>
-          <p data-offer-only="standard" class="text-sm text-gray-600 mb-4">Per year, billed annually.</p>
-          <p class="text-[15px] text-gray-900 mb-8">Everything in the membership: monthly live case discussions, Case of the Month, treatment planning and the private mentorship community.</p>
+          <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal mb-5">{c.pricing.standard.label}</h3>
+          <p class="display text-5xl md:text-6xl text-brand-blue mb-3">{price}</p>
+          <p data-offer-only="founding" class="text-sm text-gray-600 mb-4">{c.pricing.standard.termsDuringFoundingOffer}</p>
+          <p data-offer-only="standard" class="text-sm text-gray-600 mb-4">{c.pricing.standard.terms}</p>
+          <p class="text-[15px] text-gray-900 mb-8">{c.pricing.standard.text}</p>
           <div class="mt-auto">
-            <span data-offer-only="founding"><Button href={standardHref} external variant="outline" class="w-full sm:w-auto">Join Our Community</Button></span>
-            <span data-offer-only="standard"><Button href={standardHref} external class="w-full sm:w-auto">Join Our Community</Button></span>
+            <span data-offer-only="founding"><Button href={standardHref} external variant="outline" class="w-full sm:w-auto">{c.pricing.standard.buttonLabel}</Button></span>
+            <span data-offer-only="standard"><Button href={standardHref} external class="w-full sm:w-auto">{c.pricing.standard.buttonLabel}</Button></span>
           </div>
         </div>
       </div>
@@ -312,26 +253,20 @@ const faqSchema = {
   <section class="py-16 md:py-24 bg-white">
     <div class="container mx-auto">
       <div class="text-center mb-10">
-        <Heading eyebrow="More ways to learn" a="Want to go further?" />
+        <Heading eyebrow={c.moreWays.eyebrow} a={c.moreWays.title} />
       </div>
       <div class="grid md:grid-cols-2 gap-6">
-        <article class="bg-white rounded-xl overflow-hidden border border-gray-200 flex flex-col" data-reveal>
-          <Image src={intensiveImg} alt="Dr. Jiveh treating a live patient while doctors observe" widths={[480, 768, 1100]} sizes="(min-width: 768px) 580px, 100vw" class="w-full aspect-[16/9] object-cover" />
-          <div class="p-7 flex flex-col flex-1">
-            <h3 class="display text-3xl text-brand-blue mb-3">2-Day Live Patient Aesthetic Intensive</h3>
-            <p class="text-[15px] text-gray-900 leading-relaxed mb-3">Spend two days in Dr. Jiveh’s office watching him treat real patients, from diagnosis to final delivery. Limited to 5–6 doctors, and includes one complimentary month of membership.</p>
-            <p class="text-sm font-semibold text-brand-teal mb-6">Next dates: {intensive.datesLong}</p>
-            <a href="/live-patient-intensive" class="mt-auto text-sm font-bold uppercase tracking-[0.14em] text-brand-teal hover:text-brand-blue">See the Intensive →</a>
-          </div>
-        </article>
-        <article class="bg-white rounded-xl overflow-hidden border border-gray-200 flex flex-col" data-reveal>
-          <Image src={oneOnOneImg} alt="Dr. Jiveh on a private virtual consultation" widths={[480, 768, 1100]} sizes="(min-width: 768px) 580px, 100vw" class="w-full aspect-[16/9] object-cover" />
-          <div class="p-7 flex flex-col flex-1">
-            <h3 class="display text-3xl text-brand-blue mb-3">One on One with Dr. Jiveh</h3>
-            <p class="text-[15px] text-gray-900 leading-relaxed mb-6">Need a plan for a specific case quickly? Book a private 40-minute consultation for {oneOnOne.price}.</p>
-            <a href="/one-on-one" class="mt-auto text-sm font-bold uppercase tracking-[0.14em] text-brand-teal hover:text-brand-blue">Book a Consultation →</a>
-          </div>
-        </article>
+        {(c.moreWays.cards ?? []).map((card: any) => (
+          <article class="bg-white rounded-xl overflow-hidden border border-gray-200 flex flex-col" data-reveal>
+            <Img image={card.image} sizes="(min-width: 768px) 580px, 100vw" class="w-full aspect-[16/9] object-cover" />
+            <div class="p-7 flex flex-col flex-1">
+              <h3 class="display text-3xl text-brand-blue mb-3">{card.title}</h3>
+              <p class="text-[15px] text-gray-900 leading-relaxed mb-3">{card.text}</p>
+              {card.note && <p class="text-sm font-semibold text-brand-teal mb-3">{card.note}</p>}
+              <a href={card.link} class="mt-auto pt-3 text-sm font-bold uppercase tracking-[0.14em] text-brand-teal hover:text-brand-blue">{card.linkLabel}</a>
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   </section>
@@ -340,13 +275,13 @@ const faqSchema = {
   <section class="py-16 md:py-24 bg-gray-50">
     <div class="container mx-auto">
       <div class="text-center mb-10">
-        <Heading eyebrow="FAQ" a="Frequently asked questions" />
+        <Heading eyebrow={c.faq.eyebrow} a={c.faq.title} />
       </div>
       <dl class="grid md:grid-cols-2 gap-4">
-        {faqs.map(([q, a]) => (
+        {(c.faq.items ?? []).map((f: any) => (
           <div class="bg-white rounded-xl px-7 py-6">
-            <dt class="text-lg font-bold text-brand-blue mb-2">{q}</dt>
-            <dd class="text-[15px] text-gray-900 leading-relaxed">{a}</dd>
+            <dt class="text-lg font-bold text-brand-blue mb-2">{f.question}</dt>
+            <dd class="text-[15px] text-gray-900 leading-relaxed">{f.answer}</dd>
           </div>
         ))}
       </dl>
@@ -356,9 +291,9 @@ const faqSchema = {
   <!-- 13. Closing -->
   <section class="py-16 md:py-24 bg-white">
     <div class="container mx-auto max-w-3xl text-center">
-      <h2 class="text-4xl md:text-5xl text-brand-blue mb-5">Invest in your knowledge. Invest in your confidence. Invest in yourself.</h2>
-      <p class="text-lg text-gray-900 mb-7">You don’t have to know everything. You just need the right people behind you.</p>
-      <Button href={joinHref}>Join Our Community</Button>
+      <h2 class="text-4xl md:text-5xl text-brand-blue mb-5">{c.closing.title}</h2>
+      <p class="text-lg text-gray-900 mb-7">{c.closing.text}</p>
+      <Button href={joinHref}>{c.closing.buttonLabel}</Button>
     </div>
   </section>
 </Base>
