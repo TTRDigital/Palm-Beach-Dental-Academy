@@ -6,9 +6,9 @@
 import { timingSafeEqual } from 'node:crypto';
 import { sanity } from '../../lib/content';
 
-const key = process.env.EDIT_LINK_KEY ?? '';
-const token = process.env.SANITY_EDIT_TOKEN ?? '';
-const given = Astro.params.key ?? '';
+const key = (process.env.EDIT_LINK_KEY ?? '').trim();
+const token = (process.env.SANITY_EDIT_TOKEN ?? '').trim();
+const given = (Astro.params.key ?? '').trim();
 const a = Buffer.from(given);
 const b = Buffer.from(key);
 const ok = key.length >= 20 && token !== '' && a.length === b.length && timingSafeEqual(a, b);
