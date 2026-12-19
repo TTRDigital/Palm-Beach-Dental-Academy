@@ -28,10 +28,22 @@ const storageKey = `__studio_auth_token_${sanity.projectId}`;
     <title>Opening the editor…</title>
   </head>
   <body>
-    <p style="font-family: sans-serif; padding: 2rem;">Opening the editor…</p>
-    <script is:inline define:vars={{ storageKey, token }}>
-      localStorage.setItem(storageKey, JSON.stringify({ token: token }));
-      location.replace('/studio/presentation');
+    <p id="status" style="font-family: sans-serif; padding: 2rem; max-width: 40rem; line-height: 1.5;">Opening the editor…</p>
+    <script is:inline define:vars={{ storageKey, token, projectId: sanity.projectId }}>
+      // Check the sign-in from this browser first, so a failure is explained here
+      // instead of ending on the Studio's login screen.
+      (async function () {
+        var status = document.getElementById('status');
+        try {
+          var res = await fetch('https://' + projectId + '.api.sanity.io/v2026-11-24/users/me', { headers: { Authorization: 'Bearer ' + token } });
+          if (!res.ok) throw new Error('Sanity answered ' + res.status);
+          localStorage.setItem(storageKey, JSON.stringify({ token: token }));
+          if (!localStorage.getItem(storageKey)) throw new Error('this browser is blocking site storage');
+          location.replace('/studio/presentation#token=' + encodeURIComponent(token));
+        } catch (err) {
+          status.textContent = 'Edit link check failed: ' + err.message + '. Please send this message to your web team.';
+        }
+      })();
     </script>
   </body>
 </html>
