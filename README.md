@@ -53,3 +53,11 @@ Presentation view (`/studio/presentation`) gives hover-to-edit on the live pages
 
 The site's address must be listed under CORS origins (with credentials) in the
 Sanity project settings for the Studio to sign in.
+
+### Edit link without a Sanity account
+
+`/edit/<EDIT_LINK_KEY>` signs the browser into the Studio with `SANITY_EDIT_TOKEN`
+(an Editor token) and opens the hover-to-edit view. Both values are Vercel
+environment variables. Anyone who has the link can edit the site, and edits made
+through it are not attributed to a person. To retire a link, change
+`EDIT_LINK_KEY` (and ideally delete the token in Sanity) and redeploy.

@@ -7,7 +7,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   const edit = context.url.searchParams.has('edit');
   context.locals.edit = edit;
   const response = await requestMode.run({ edit }, next);
-  if (response.headers.get('content-type')?.includes('text/html')) {
+  if (response.headers.get('content-type')?.includes('text/html') && !response.headers.has('Cache-Control')) {
     response.headers.set('Cache-Control', edit ? 'no-store' : 'public, s-maxage=60, stale-while-revalidate=600');
     if (edit) response.headers.set('X-Robots-Tag', 'noindex');
   }
