@@ -1,5 +1,4 @@
 ---
-import Img from './Img.astro';
 const { settings } = Astro.props;
 const nav = settings.navigation ?? [];
 const btn = settings.navigationButton;
@@ -17,7 +16,9 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   <div class="h-1.5 bg-brand-gradient"></div>
   <div class="container mx-auto flex h-20 items-center justify-between">
     <a class="flex items-center py-2" href="/">
-      <Img image={settings.logo} widths={[240, 480]} sizes="160px" eager class="h-16 w-auto object-contain" />
+      <!-- Brand guide: "Wide" for the website header, "Small header" at phone size. -->
+      <img src="/brand/pbda-wide_black.svg" alt={settings.siteName} width="245" height="56" class="hidden sm:block h-14 w-auto" />
+      <img src="/brand/pbda-small-header_black.svg" alt={settings.siteName} width="90" height="60" class="sm:hidden h-[60px] w-auto" />
     </a>
     <nav class="hidden lg:flex items-center gap-6" aria-label="Main">
       {nav.map((item) => (

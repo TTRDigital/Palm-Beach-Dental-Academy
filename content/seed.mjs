@@ -11,7 +11,6 @@ export const rich = (lines) => ({ _pt: lines });
 const settings = {
   siteName: 'Palm Beach Dental Academy',
   legalName: 'Palm Beach Dental Academy LLC',
-  logo: img('logo.jpg', 'Palm Beach Dental Academy logo'),
   phone: '(561) 467-7516',
   email: 'palmbeachdentalacademy@gmail.com',
   addressLine1: '11989 Southern Boulevard',
