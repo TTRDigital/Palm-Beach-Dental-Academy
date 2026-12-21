@@ -1,16 +1,17 @@
 ---
-import { site } from '../config/site';
+import { telHref } from '../lib/content';
+const { settings: s } = Astro.props;
 ---
 <footer class="bg-brand-gradient text-white py-8">
   <div class="container mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-6">
     <div>
-      <p class="display text-2xl mb-2">Palm Beach Dental Academy</p>
-      <p class="text-sm mb-1"><a href={site.phoneHref} class="hover:underline">{site.phoneDisplay}</a> · <a href={`mailto:${site.email}`} class="hover:underline break-all">{site.email}</a></p>
-      <p class="text-sm">{site.addressLines[0].replace(/,$/, '')}, {site.addressLines[1]}</p>
+      <img src="/brand/pbda-wide_white.svg" alt={s.siteName} width="210" height="48" loading="lazy" class="h-12 w-auto mb-3" />
+      <p class="text-sm mb-1"><a href={telHref(s.phone)} class="hover:underline">{s.phone}</a> · <a href={`mailto:${s.email}`} class="hover:underline break-all">{s.email}</a></p>
+      <p class="text-sm">{s.addressLine1}, {s.addressLine2}</p>
     </div>
     <div class="md:text-right text-sm font-semibold text-brand-blue">
       <p class="mb-1"><a href="/terms" class="hover:underline">Terms &amp; Conditions</a> · <a href="/privacy" class="hover:underline">Privacy Policy</a></p>
-      <p>© {new Date().getFullYear()} {site.legalName}</p>
+      <p>© {new Date().getFullYear()} {s.legalName}</p>
     </div>
   </div>
 </footer>
