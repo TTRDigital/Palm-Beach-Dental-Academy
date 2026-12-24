@@ -1,5 +1,6 @@
 ---
-const { settings } = Astro.props;
+// offers={false} leaves out the banner and the Join button, for someone who has just paid.
+const { settings, offers = true } = Astro.props;
 const nav = settings.navigation ?? [];
 const btn = settings.navigationButton;
 const fo = settings.foundingOffer;
@@ -8,7 +9,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 <header class="fixed top-0 left-0 z-50 w-full bg-white transition-shadow duration-300" data-header>
-  {[['founding', fo], ['standard', sb]].map(([kind, b]: any) => (b?.bannerText || b?.bannerBoldText) && (
+  {offers && [['founding', fo], ['standard', sb]].map(([kind, b]: any) => (b?.bannerText || b?.bannerBoldText) && (
     <a href={b.bannerLink || '/'} data-offer-only={kind} class="block bg-brand-blue text-white py-2 px-4 text-center leading-snug text-sm max-[480px]:text-xs">
       <strong>{b.bannerBoldText}</strong> {b.bannerText} <span class="font-bold text-brand-cyan whitespace-nowrap ml-2">{b.bannerLinkLabel}</span>
     </a>
@@ -22,10 +23,10 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       {nav.map((item) => (
         <a class={`text-[15px] font-semibold transition-colors hover:text-brand-teal ${isActive(item.href) ? 'text-brand-blue' : 'text-gray-900'}`} href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
       ))}
-      <a class="ml-2 rounded-md bg-brand-teal text-white px-5 h-10 flex items-center justify-center text-sm font-bold uppercase tracking-[0.14em] hover:bg-brand-blue transition-colors" href={btn.href}>{btn.label}</a>
+      {offers && <a class="ml-2 rounded-md bg-brand-teal text-white px-5 h-10 flex items-center justify-center text-sm font-bold uppercase tracking-[0.14em] hover:bg-brand-blue transition-colors" href={btn.href}>{btn.label}</a>}
     </nav>
     <div class="flex lg:hidden items-center gap-3 shrink-0">
-      <a class="rounded-md bg-brand-teal text-white text-xs font-bold uppercase tracking-[0.12em] px-4 h-9 whitespace-nowrap flex items-center justify-center" href={btn.href}>{btn.label}</a>
+      {offers && <a class="rounded-md bg-brand-teal text-white text-xs font-bold uppercase tracking-[0.12em] px-4 h-9 whitespace-nowrap flex items-center justify-center" href={btn.href}>{btn.label}</a>}
       <button type="button" class="p-2 -mr-2 text-brand-blue" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
         <svg data-icon-open xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
         <svg data-icon-close class="hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
@@ -37,7 +38,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       {nav.map((item) => (
         <a class={`text-lg font-semibold ${isActive(item.href) ? 'text-brand-blue' : 'text-gray-900'}`} href={item.href}>{item.label}</a>
       ))}
-      <a class="rounded-md bg-brand-teal text-white w-full mt-2 py-3 text-center text-sm font-bold uppercase tracking-[0.14em] min-h-[48px] flex items-center justify-center" href={btn.href}>{btn.label}</a>
+      {offers && <a class="rounded-md bg-brand-teal text-white w-full mt-2 py-3 text-center text-sm font-bold uppercase tracking-[0.14em] min-h-[48px] flex items-center justify-center" href={btn.href}>{btn.label}</a>}
     </nav>
   </div>
 </header>

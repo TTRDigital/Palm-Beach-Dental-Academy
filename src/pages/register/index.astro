@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { leadConnector } from '../../config/site';
-import { getContent } from '../../lib/content';
+import { getContent, telHref } from '../../lib/content';
 const { siteSettings } = await getContent();
 const intensive = siteSettings.intensive;
 const input = 'flex w-full rounded-md border border-gray-200 px-3 py-2 text-base bg-gray-50 min-h-[48px] focus:outline-none focus:ring-2 focus:ring-brand-blue focus:ring-offset-2';
@@ -65,7 +65,11 @@ const label = 'block text-sm font-bold text-gray-700';
             <p class="text-3xl font-extrabold mb-3 text-brand-blue">{intensive.tuition}</p>
             <p class="text-sm text-gray-600">Submitting your information alone does not reserve a seat. Your registration is confirmed only after payment has been successfully completed.</p>
           </div>
-          <button class="inline-flex items-center justify-center w-full bg-brand-teal text-white hover:opacity-90 rounded-md text-sm py-3 font-bold uppercase tracking-[0.14em] hover:bg-brand-blue transition-colors mt-2 min-h-[48px] disabled:opacity-50 cursor-pointer" type="submit">Continue to Payment →</button>
+          <div id="register-note" role="alert" hidden class="rounded-xl border-2 border-red-500 bg-red-50 p-5 text-gray-700">
+            <p class="font-bold mb-1" data-note-title></p>
+            <p class="text-sm">The payment step opens once your registration has reached us. Everything you typed is still here, so please try again. If it happens again, call <a href={telHref(siteSettings.phone)} class="font-bold underline whitespace-nowrap">{siteSettings.phone}</a> or email <a href={`mailto:${siteSettings.email}`} class="font-bold underline break-words">{siteSettings.email}</a>.</p>
+          </div>
+          <button class="inline-flex items-center justify-center w-full bg-brand-teal text-white hover:opacity-90 rounded-md text-sm py-3 font-bold uppercase tracking-[0.14em] hover:bg-brand-blue transition-colors mt-2 min-h-[48px] disabled:opacity-50 cursor-pointer" type="submit" disabled>Continue to Payment →</button>
         </form>
         <div class="mt-10 text-center border-t border-gray-100 pt-8">
           <h2 class="text-xl font-bold mb-3 text-brand-blue">What Happens Next?</h2>
@@ -77,17 +81,26 @@ const label = 'block text-sm font-bold text-gray-700';
   </div>
   <script>
     // Sends the registration to the academy's CRM (LeadConnector) exactly as the
-    // previous site did, then moves on to the payment step.
-    const form = document.querySelector<HTMLFormElement>('#register-form');
-    form?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (!form.reportValidity()) return;
-      const v = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
-      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
-      btn.disabled = true;
-      btn.textContent = 'Submitting...';
+    // previous site did, and moves on to the payment step only once the CRM has
+    // accepted it. With its extra header the request only leaves the browser if the
+    // CRM allows cross-site calls, which is also what lets us read the status here.
+    // If the status cannot be read, fetch rejects and the visitor sees the note.
+    const form = document.querySelector<HTMLFormElement>('#register-form')!;
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const note = form.querySelector<HTMLElement>('#register-note')!;
+    const buttonLabel = btn.textContent;
+    let last: { details: string; event: object; accepted: boolean } | undefined;
+
+    // The button is off in the HTML, so a press before this script runs cannot make
+    // the browser submit the form itself, which would lose the registration.
+    const ready = () => { btn.disabled = false; btn.textContent = buttonLabel; };
+    ready();
+    // Back from the payment step, the browser may restore the page mid-"Submitting...".
+    window.addEventListener('pageshow', (e) => { if (e.persisted) ready(); });
+
+    const buildEvent = (v: Record<string, string>) => {
       const d = form.dataset;
-      const event = {
+      return {
         type: 'external_form_submission',
         timestamp: Date.now(),
         formId: 'Registration Form',
@@ -105,10 +118,47 @@ const label = 'block text-sm font-bold text-gray-700';
         trackingId: d.trackingId, locationId: d.locationId, sessionId: crypto.randomUUID(),
         properties: { deviceType: /Mobile|Android|iPhone/i.test(navigator.userAgent) ? 'mobile' : 'desktop' },
       };
+    };
+
+    // Resolves to the CRM's status, or 0 when no answer came (connection lost, or 20 seconds passed).
+    const send = async (event: object) => {
       const body = new FormData();
       body.append('event', JSON.stringify(event));
-      fetch(d.endpoint!, { method: 'POST', headers: { version: '2021-07-28' }, body, keepalive: true }).catch(() => {});
-      setTimeout(() => location.assign('/register/thank-you'), 500);
+      const abort = new AbortController();
+      const timer = setTimeout(() => abort.abort(), 20_000);
+      try {
+        return (await fetch(form.dataset.endpoint!, { method: 'POST', headers: { version: '2021-07-28' }, body, keepalive: true, signal: abort.signal })).status;
+      } catch {
+        return 0;
+      } finally {
+        clearTimeout(timer);
+      }
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+      note.hidden = true;
+      // Trying again with the same details repeats the same event (same sessionId), and
+      // details that were already accepted are not sent a second time.
+      const v = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+      const details = JSON.stringify(v);
+      if (last?.details !== details) last = { details, event: buildEvent(v), accepted: false };
+      const attempt = last;
+      const status = attempt.accepted ? 200 : await send(attempt.event);
+      if (status >= 200 && status < 300) {
+        attempt.accepted = true;
+        location.assign('/register/thank-you');
+        return;
+      }
+      note.querySelector('[data-note-title]')!.textContent = status >= 400 && status < 500
+        ? 'Your registration was not sent.'
+        : 'We could not confirm that your registration was sent.';
+      note.hidden = false;
+      note.scrollIntoView({ block: 'center' });
+      ready();
     });
   </script>
 </Base>

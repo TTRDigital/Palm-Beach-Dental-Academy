@@ -1,0 +1,85 @@
+---
+// Where a Stripe payment link sends the buyer after payment:
+//   /welcome/<product>?session_id={CHECKOUT_SESSION_ID}
+// Stripe replaces the braces with the payment's own id. The page thanks the buyer and
+// tells the Meta pixel about the purchase, once per id. Anyone can open this address,
+// so it proves no payment: Stripe's own list of payments is the record.
+import Base from '../../layouts/Base.astro';
+import Button from '../../components/Button.astro';
+import Check from '../../components/Check.astro';
+import Heading from '../../components/Heading.astro';
+import Rich from '../../components/Rich.astro';
+import { getContent, dollars, telHref } from '../../lib/content';
+
+const { siteSettings: s, homePage, oneOnOnePage, welcomePage } = await getContent();
+const products: Record<string, any> = {
+  membership: { content: welcomePage.membership, name: 'PBDA Membership', price: s.membership.price, includes: homePage.includes },
+  'live-patient-intensive': { content: welcomePage.intensive, name: 'PBDA Live Patient Intensive', price: s.intensive.tuition, facts: [s.intensive.dates, s.intensive.location] },
+  'one-on-one': { content: welcomePage.oneOnOne, name: 'PBDA One on One', price: oneOnOnePage.booking.priceLine },
+};
+const slug = Astro.params.product!;
+if (!Object.hasOwn(products, slug)) return new Response(null, { status: 404 });
+const { content: c, name, price, facts = [], includes } = products[slug];
+
+const value = dollars(price);
+const purchase = { content_name: name, content_ids: [slug], ...(value && { value, currency: 'USD' }) };
+const hasNextSteps = (c.nextSteps ?? []).some((b: any) => b.children?.some((x: any) => x.text?.trim()));
+const hasButton = c.nextButtonLabel?.trim() && /^(https?:|mailto:|tel:|\/)/i.test(c.nextButtonLink ?? '');
+---
+<Base title={welcomePage.seoTitle} noindex offers={false}>
+  <script is:inline slot="head">
+    // Move Stripe's id from the address into this page's history entry before the pixel runs,
+    // so a copied address doesn't carry it and a reload still finds it.
+    (function () {
+      var url = new URL(location.href);
+      var id = url.searchParams.get('session_id');
+      if (id === null) return;
+      url.searchParams.delete('session_id');
+      history.replaceState({ paid: id }, '', url);
+    })();
+  </script>
+  <section class="py-16 md:py-24 bg-gray-50 min-h-[80vh] flex items-center">
+    <div class="container mx-auto max-w-3xl">
+      <div class="bg-white px-6 py-10 md:p-14 rounded-xl shadow-lg border border-gray-100 text-center">
+        <div class="mx-auto mb-6 w-14 h-14 rounded-full flex items-center justify-center bg-brand-teal"><Check size={28} class="text-white!" /></div>
+        <Heading as="h1" eyebrow={c.eyebrow} a={c.title} />
+        <p class="mt-5 text-lg md:text-xl text-gray-700 max-w-xl mx-auto">{c.text}</p>
+        {facts.length > 0 && <div class="mt-6 text-lg font-bold text-brand-blue">{facts.map((x: string) => <p>{x}</p>)}</div>}
+        {(hasNextSteps || hasButton) && (
+          <div class="mt-10 rounded-xl border border-gray-200 bg-gray-50 p-6 md:p-8" data-next-steps>
+            <h2 class="text-2xl md:text-3xl text-brand-blue">{c.nextStepsTitle}</h2>
+            {hasNextSteps && <div class="mt-4 space-y-4 text-lg text-gray-700 text-left"><Rich blocks={c.nextSteps} /></div>}
+            {hasButton && <Button href={c.nextButtonLink} external class="mt-6">{c.nextButtonLabel}</Button>}
+          </div>
+        )}
+        {includes?.cards?.length > 0 && (
+          <div class="mt-10 pt-8 border-t border-gray-200 text-left max-w-xl mx-auto">
+            <h2 class="text-2xl text-brand-blue mb-4 text-center">{includes.title}</h2>
+            <ul class="space-y-3">
+              {includes.cards.map((x: any) => <li class="flex items-start gap-3"><Check class="mt-1" /><span class="text-lg text-gray-700">{x.title}</span></li>)}
+            </ul>
+          </div>
+        )}
+        <p class="mt-10 text-gray-600 max-sm:text-[15px]">Questions? Call <a href={telHref(s.phone)} class="font-bold text-brand-teal hover:underline whitespace-nowrap">{s.phone}</a> or email <a href={`mailto:${s.email}`} class="font-bold text-brand-teal hover:underline break-words">{s.email}</a>.</p>
+      </div>
+    </div>
+  </section>
+  <script is:inline define:vars={{ purchase }}>
+    // Counts a payment once per browser. Only Stripe's id for a real payment counts: opening
+    // the page without one, or after a Stripe test payment (cs_test_), tells Meta nothing.
+    (function () {
+      var id = history.state && history.state.paid;
+      if (!/^cs_(?!test_)\w+$/.test(id || '')) return;
+      var key = 'pbda_counted_' + id;
+      var counted = false;
+      try { counted = !!localStorage.getItem(key); } catch (e) { /* storage is off */ }
+      if (!counted) fbq('track', 'Purchase', purchase, { eventID: id });
+      // Remember it only once Meta's script has loaded, so a reload before that still counts.
+      window.addEventListener('load', function () {
+        if (!fbq.callMethod) return;
+        history.replaceState(null, '');
+        try { localStorage.setItem(key, '1'); } catch (e) { /* storage is off */ }
+      });
+    })();
+  </script>
+</Base>

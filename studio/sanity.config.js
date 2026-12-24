@@ -16,12 +16,13 @@ export default defineConfig({
   plugins: [
     // "Presentation": the live site with hover-to-edit. Click any text to open its field.
     presentationTool({
-      previewUrl: { initial: '/?edit=1' },
+      previewUrl: { initial: '/?edit=1', previewMode: { enable: '/api/edit-mode', shareAccess: false } },
       resolve: {
         mainDocuments: defineDocuments([
           { route: '/', filter: '_id == "homePage"' },
           { route: '/live-patient-intensive', filter: '_id == "intensivePage"' },
           { route: '/one-on-one', filter: '_id == "oneOnOnePage"' },
+          { route: '/welcome/:product', filter: '_id == "welcomePage"' },
           { route: '/about', filter: '_id == "aboutPage"' },
           { route: '/testimonials', filter: '_id == "testimonialsPage"' },
           { route: '/terms', filter: '_id == "termsPage"' },

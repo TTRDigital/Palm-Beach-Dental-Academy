@@ -1,6 +1,9 @@
 ---
 import { getContent, telHref } from '../lib/content';
 const { siteSettings: st } = await getContent();
+// The tuition shown on the site ("$5,500"), as a number for the pixel.
+const tuition = Number(/\d[\d,]*(\.\d+)?/.exec(st.intensive.tuition ?? '')?.[0].replaceAll(',', ''));
+const lead = { content_name: 'PBDA Registration', ...(tuition && { value: tuition, currency: 'USD' }) };
 ---
 <div class="py-32 bg-gray-50 min-h-[80vh] flex items-center justify-center">
   <div class="container mx-auto max-w-3xl text-center">
@@ -21,7 +24,7 @@ const { siteSettings: st } = await getContent();
     </div>
   </div>
 </div>
-<script is:inline>
+<script is:inline define:vars={{ lead }}>
   // Same Meta Pixel event the live site fires on this step.
-  if (window.fbq) window.fbq('track', 'Lead', { content_name: 'PBDA Registration', value: 4997, currency: 'USD' });
+  if (window.fbq) window.fbq('track', 'Lead', lead);
 </script>

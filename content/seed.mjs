@@ -380,12 +380,37 @@ const privacy = {
   ]),
 };
 
+// The page a buyer sees after paying: /welcome/<product>. The next steps stay hidden until they are filled in.
+const nextSteps = { nextStepsTitle: 'What happens next', nextSteps: rich([]), nextButtonLabel: '', nextButtonLink: '' };
+const welcome = {
+  seoTitle: 'Welcome | Palm Beach Dental Academy',
+  membership: {
+    eyebrow: 'Palm Beach Dental Academy Membership',
+    title: 'Welcome to the Academy',
+    text: 'Thank you for joining our private mentorship community, guided by Dr. Farokh Jiveh.',
+    ...nextSteps,
+  },
+  intensive: {
+    eyebrow: '2-Day Live Patient Aesthetic Intensive',
+    title: 'Thank you for registering',
+    text: 'We look forward to welcoming you to Palm Beach.',
+    ...nextSteps,
+  },
+  oneOnOne: {
+    eyebrow: 'One on One with Dr. Jiveh',
+    title: 'Thank you',
+    text: 'A private 40 minute consultation with Dr. Jiveh, focused on your case.',
+    ...nextSteps,
+  },
+};
+
 // Document id -> { title shown in the Studio, starting content }
 export const documents = {
   siteSettings: { title: 'Site settings', data: settings },
   homePage: { title: 'Home page (Membership)', data: home },
   intensivePage: { title: 'Live Patient Intensive page', data: intensive },
   oneOnOnePage: { title: 'One on One page', data: oneOnOne },
+  welcomePage: { title: 'Welcome page (after payment)', data: welcome },
   aboutPage: { title: 'About Us page', data: about },
   testimonialsPage: { title: 'Testimonials page', data: testimonials },
   termsPage: { title: 'Terms & Conditions page', data: terms },

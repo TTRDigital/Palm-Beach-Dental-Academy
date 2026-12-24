@@ -1,9 +1,25 @@
 ---
-// Loaded only in edit mode (?edit=1): draws the hover outlines and "click to edit" links.
+// Loaded only in edit mode: draws the hover outlines and "click to edit" links.
 ---
 <script>
   import { enableVisualEditing } from '@sanity/visual-editing';
-  enableVisualEditing();
+  enableVisualEditing({
+    history: {
+      // Tell the Studio which page is open, so it shows that page's fields.
+      subscribe: (navigate) => {
+        navigate({ type: 'push', url: location.pathname + location.search });
+        return () => {};
+      },
+      // An address typed in the Studio's bar.
+      update: ({ type, url }) => {
+        if (type === 'pop') return history.back();
+        const to = new URL(url, location.href);
+        if (to.origin !== location.origin) return;
+        to.searchParams.set('edit', '1');
+        location.assign(to);
+      },
+    },
+  });
   // Stay in edit mode while moving between pages.
   for (const a of document.querySelectorAll<HTMLAnchorElement>('a[href]')) {
     const url = new URL(a.href, location.href);

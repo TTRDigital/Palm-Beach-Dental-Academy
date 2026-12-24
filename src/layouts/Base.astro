@@ -5,10 +5,10 @@ import Footer from '../components/Footer.astro';
 import { metaPixelId } from '../config/site';
 import { getContent } from '../lib/content';
 import VisualEditing from '../components/VisualEditing.astro';
-interface Props { title: string; description?: string; noindex?: boolean }
-const { title, description, noindex = false } = Astro.props;
+interface Props { title: string; description?: string; noindex?: boolean; offers?: boolean }
+const { title, description, noindex = false, offers = true } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = new URL('/og-image.png', Astro.site).href;
+const ogImage = new URL('/og-image.jpg', Astro.site).href;
 const { siteSettings: settings } = await getContent();
 const offerWindow = { end: settings.foundingOffer.endDate };
 ---
@@ -27,6 +27,9 @@ const offerWindow = { end: settings.foundingOffer.endDate };
     {description && <meta property="og:description" content={description} />}
     <meta property="og:type" content="website" />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={settings.siteName} />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
@@ -45,6 +48,7 @@ const offerWindow = { end: settings.foundingOffer.endDate };
         d.setAttribute('data-offer', founding ? 'founding' : 'standard');
       })();
     </script>
+    <slot name="head" />
   </head>
   <body>
     <script is:inline define:vars={{ pixelId: metaPixelId }}>
@@ -62,8 +66,8 @@ const offerWindow = { end: settings.foundingOffer.endDate };
     <noscript><img height="1" width="1" style="display:none" alt="" src={`https://www.facebook.com/tr?id=${metaPixelId}&ev=PageView&noscript=1`} /></noscript>
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:px-4 focus:py-2 focus:rounded-md focus:text-brand-blue focus:font-bold">Skip to content</a>
     <div class="flex min-h-screen flex-col font-sans overflow-x-hidden">
-      <Header settings={settings} />
-      <main id="main" class="flex-1 pt-36 sm:pt-[7.75rem]"><slot /></main>
+      <Header settings={settings} offers={offers} />
+      <main id="main" class={`flex-1 ${offers ? 'pt-36 sm:pt-[7.75rem]' : 'pt-[5.375rem]'}`}><slot /></main>
       <Footer settings={settings} />
     </div>
     <script>

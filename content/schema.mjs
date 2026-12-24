@@ -13,6 +13,9 @@ const DESCRIPTIONS = {
   seoTitle: 'Shown in the browser tab and in Google results.',
   seoDescription: 'Shown under the title in Google results.',
   termsDuringFoundingOffer: 'Shown on the standard card while the Founding Member Special is running.',
+  nextSteps: 'For example where to log in, or who will write and when. Hidden while empty. Anyone can open this page, so never put a password, an invitation code or a private link here.',
+  nextButtonLabel: 'The button shows once it has both a label and a link.',
+  nextButtonLink: 'The full address, starting with https://. The button stays hidden without it. Anyone can open this page, so no private link.',
   foundingNote: 'Small text beside the hero button. Only shown while the Founding Member Special is running.',
 };
 

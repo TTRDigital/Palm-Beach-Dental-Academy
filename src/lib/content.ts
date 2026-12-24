@@ -4,7 +4,7 @@ import { toBlocks } from '../../content/rich.mjs';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { stegaEncodeSourceMap } from '@sanity/client/stega';
 
-// Set per request by src/middleware.ts. In edit mode (?edit=1) text carries invisible
+// Set per request by src/middleware.ts. In edit mode text carries invisible
 // markers that let the Studio's Presentation view open the right field on click.
 export const requestMode = new AsyncLocalStorage<{ edit: boolean }>();
 const isEdit = () => requestMode.getStore()?.edit === true;
@@ -81,6 +81,8 @@ export async function getContent(): Promise<Any> {
 }
 
 export const telHref = (phone: string) => `tel:+1${phone.replace(/\D/g, '').replace(/^1/, '')}`;
+// The amount in a price text ("$5,500", "40 Minutes | $590") as a number, for the Meta pixel.
+export const dollars = (text = '') => Number(/\$\s*(\d[\d,]*(?:\.\d+)?)/.exec(text)?.[1].replaceAll(',', '')) || undefined;
 export const checkoutOrEmail = (url: string | undefined, email: string, subject: string) =>
   url || `mailto:${email}?subject=${encodeURIComponent(subject)}`;
 
