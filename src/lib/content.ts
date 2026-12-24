@@ -4,7 +4,7 @@ import { toBlocks } from '../../content/rich.mjs';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { stegaEncodeSourceMap } from '@sanity/client/stega';
 
-// Set per request by src/middleware.ts. In edit mode (?edit=1) text carries invisible
+// Set per request by src/middleware.ts. In edit mode text carries invisible
 // markers that let the Studio's Presentation view open the right field on click.
 export const requestMode = new AsyncLocalStorage<{ edit: boolean }>();
 const isEdit = () => requestMode.getStore()?.edit === true;

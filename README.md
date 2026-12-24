@@ -18,7 +18,7 @@ npm run build    # production build in dist/
 | `/about`, `/testimonials` | `src/pages/` | Supporting pages |
 | `/register`, `/register/thank-you`, `/thank-you` | `src/pages/register/` | Intensive registration form and payment step |
 | `/terms`, `/privacy` | `src/pages/` | Legal |
-| `/study-club` | retired | Redirects to `/` (`public/_redirects`, `vercel.json`, HTML fallback) |
+| `/study-club`, `/about-us`, `/mentorship`, `/photography`, `/terms-and-conditions` | retired | Addresses of the previous site, forwarded in `astro.config.mjs` |
 
 ## Things that change
 
@@ -50,6 +50,7 @@ All page copy, images, prices, dates and checkout links live in Sanity
 The dataset is private: set `SANITY_READ_TOKEN` (a Viewer token) in the Vercel
 project's environment variables so the site can read it. The Studio's
 Presentation view (`/studio/presentation`) gives hover-to-edit on the live pages.
+It signs the browser in to edit mode through `/api/edit-mode`, for 12 hours.
 
 The site's address must be listed under CORS origins (with credentials) in the
 Sanity project settings for the Studio to sign in.

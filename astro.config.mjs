@@ -11,7 +11,13 @@ export default defineConfig({
   output: 'server',
   adapter: vercel(),
   redirects: {
+    // Addresses of the previous site.
     '/study-club': { status: 301, destination: '/' },
+    '/about-us': { status: 301, destination: '/about' },
+    '/mentorship': { status: 301, destination: '/' },
+    '/photography': { status: 301, destination: '/live-patient-intensive' },
+    '/terms-and-conditions': { status: 301, destination: '/terms' },
+    // Shortcuts to the editor.
     '/cms': { status: 302, destination: '/studio' },
     '/admin': { status: 302, destination: '/studio' },
   },
