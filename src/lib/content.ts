@@ -81,6 +81,8 @@ export async function getContent(): Promise<Any> {
 }
 
 export const telHref = (phone: string) => `tel:+1${phone.replace(/\D/g, '').replace(/^1/, '')}`;
+// The amount in a price text ("$5,500", "40 Minutes | $590") as a number, for the Meta pixel.
+export const dollars = (text = '') => Number(/\$\s*(\d[\d,]*(?:\.\d+)?)/.exec(text)?.[1].replaceAll(',', '')) || undefined;
 export const checkoutOrEmail = (url: string | undefined, email: string, subject: string) =>
   url || `mailto:${email}?subject=${encodeURIComponent(subject)}`;
 

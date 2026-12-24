@@ -22,6 +22,7 @@ export default defineConfig({
           { route: '/', filter: '_id == "homePage"' },
           { route: '/live-patient-intensive', filter: '_id == "intensivePage"' },
           { route: '/one-on-one', filter: '_id == "oneOnOnePage"' },
+          { route: '/welcome/:product', filter: '_id == "welcomePage"' },
           { route: '/about', filter: '_id == "aboutPage"' },
           { route: '/testimonials', filter: '_id == "testimonialsPage"' },
           { route: '/terms', filter: '_id == "termsPage"' },

@@ -17,6 +17,7 @@ npm run build    # production build in dist/
 | `/one-on-one` | `src/pages/one-on-one.astro` | One on One consultation |
 | `/about`, `/testimonials` | `src/pages/` | Supporting pages |
 | `/register`, `/register/thank-you`, `/thank-you` | `src/pages/register/` | Intensive registration form and payment step |
+| `/welcome/membership`, `/welcome/live-patient-intensive`, `/welcome/one-on-one` | `src/pages/welcome/[product].astro` | Where Stripe sends a buyer after payment |
 | `/terms`, `/privacy` | `src/pages/` | Legal |
 | `/study-club`, `/about-us`, `/mentorship`, `/photography`, `/terms-and-conditions` | retired | Addresses of the previous site, forwarded in `astro.config.mjs` |
 
@@ -30,6 +31,17 @@ Dates, prices, Stripe links, video IDs and tracking IDs all live in `src/config/
   `foundingEnd` (US Eastern time). After that the page shows only the standard card and the top
   banner promotes the next Intensive. Add `?offer=standard` or `?offer=founding` to any URL to preview either state.
 - **Design**: colours and fonts follow the client's membership mockup and are defined in `src/styles/global.css`.
+
+## After a payment
+
+A Stripe payment link sends its buyer to `/welcome/<product>?session_id={CHECKOUT_SESSION_ID}`
+(in the link's settings, after payment: don't show Stripe's confirmation page). Stripe fills in the braces.
+
+- The texts are in the Studio under "Welcome page (after payment)". The next steps are hidden while empty.
+- The Meta pixel gets one `Purchase` per session id and browser, with the product and the price shown on
+  the site. Without an id, or with a Stripe test id (`cs_test_`), it gets only the page view.
+- The page can be opened by anyone and a buyer may never reach it, so it is no proof of payment.
+  Stripe's list of payments is the record. An exact count would need a Stripe webhook on a server.
 
 ## Content (Sanity CMS)
 
