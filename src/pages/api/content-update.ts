@@ -24,7 +24,7 @@ export const POST: APIRoute = async ({ request }) => {
   if (key.length < 20 || !token || a.length !== b.length || !timingSafeEqual(a, b)) return new Response('Not found', { status: 404 });
 
   const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' };
-  const query = encodeURIComponent('*[_id in ["intensivePage","homePage"]]');
+  const query = encodeURIComponent('*[_id in ["intensivePage","homePage","testimonialsPage"]]');
   const read = await fetch(`${api}/query/${sanity.dataset}?query=${query}&perspective=raw`, { headers });
   if (!read.ok) return Response.json({ step: 'read', status: read.status }, { status: 502 });
   const docs: any[] = (await read.json()).result ?? [];
@@ -50,6 +50,20 @@ export const POST: APIRoute = async ({ request }) => {
   if (row?._key) {
     mutations.push({ patch: { id: 'homePage', set: { [`pricing.founding.rows[_key=="${row._key}"].label`]: elearning.to } } });
     done.push('e-learning title');
+  }
+
+  // New phone-format testimonial (VAPK8ewGcus): Intensive page shorts + testimonials page.
+  const short = 'VAPK8ewGcus';
+  const shorts: string[] = intensive?.tuition?.shortVideoYoutubeIds ?? [];
+  if (shorts.length && !shorts.includes(short)) {
+    mutations.push({ patch: { id: 'intensivePage', set: { 'tuition.shortVideoYoutubeIds': [...shorts, short] } } });
+    done.push('intensive short video');
+  }
+  const testimonials = docs.find((d) => d._id === 'testimonialsPage');
+  const group = (testimonials?.groups ?? []).find((g: any) => /intensive/i.test(g.title ?? ''));
+  if (group?._key && !(group.shortYoutubeIds ?? []).includes(short)) {
+    mutations.push({ patch: { id: 'testimonialsPage', set: { [`groups[_key=="${group._key}"].shortYoutubeIds`]: [...(group.shortYoutubeIds ?? []), short] } } });
+    done.push('testimonials short video');
   }
 
   if (!mutations.length) return Response.json({ applied: [], note: 'nothing matched' });

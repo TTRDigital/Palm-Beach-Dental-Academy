@@ -283,7 +283,18 @@ const intensive = {
     price: '$5,500',
     details: ['18 CE credits', 'Friday and Saturday, April 23–24, 2027', 'Limited to 5–6 doctors', 'Includes 1 month of PBDA Membership'],
     buttonLabel: 'Register Now',
-    shortVideoYoutubeIds: ['K_sa5yR_Xlk', '4qaaUQXZwFA', 'DGtSNFUia_I', 'y2tU-Dca2P8', 'xxRYn9jKQlE'],
+    shortVideoYoutubeIds: ['K_sa5yR_Xlk', '4qaaUQXZwFA', 'DGtSNFUia_I', 'y2tU-Dca2P8', 'xxRYn9jKQlE', 'VAPK8ewGcus'],
+  },
+  gallery: {
+    title: 'Inside the Intensive',
+    items: [
+      { image: img('intensive-teaching-chairside.jpg', 'Dr. Jiveh explaining a case chairside to the doctors and his team') },
+      { image: img('intensive-observing-live-treatment.jpg', 'A participant watching Dr. Jiveh treat a live patient') },
+      { image: img('intensive-close-observation.jpg', 'A doctor observing Dr. Jiveh’s technique up close') },
+      { image: img('intensive-live-procedure.jpg', 'Dr. Jiveh and his assistant treating a patient while a participant looks on') },
+      { image: img('intensive-team-at-work.jpg', 'Dr. Jiveh and his team working together during the Intensive') },
+      { image: img('intensive-reviewing-radiograph.jpg', 'Dr. Jiveh reviewing a radiograph with the patient') },
+    ],
   },
   crossSell: rich(['Can’t make these dates? [Join the PBDA Membership](/), or [book a One on One consultation](/one-on-one) for help with a specific case.']),
 };
@@ -343,7 +354,7 @@ const testimonials = {
   seoDescription: 'Hear from dentists who have trained with Dr. Farokh Jiveh at Palm Beach Dental Academy.',
   title: 'Testimonials',
   groups: [
-    { title: '2-Day Aesthetic Intensive', youtubeIds: ['DnofRq7sP0s', 'WDMwxEmePCM', 'Q-SQjDAYb3M'] },
+    { title: '2-Day Aesthetic Intensive', youtubeIds: ['DnofRq7sP0s', 'WDMwxEmePCM', 'Q-SQjDAYb3M'], shortYoutubeIds: ['VAPK8ewGcus'] },
     { title: 'Dental Photography Class', youtubeIds: ['0TB7uGqJG14', 'hacUFdrl0Dg', 'lOSmetRyjV0'] },
   ],
   buttonLabel: 'Join Our Community',
