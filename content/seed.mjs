@@ -354,7 +354,7 @@ const testimonials = {
   seoDescription: 'Hear from dentists who have trained with Dr. Farokh Jiveh at Palm Beach Dental Academy.',
   title: 'Testimonials',
   groups: [
-    { title: '2-Day Aesthetic Intensive', youtubeIds: ['DnofRq7sP0s', 'WDMwxEmePCM', 'Q-SQjDAYb3M'], shortYoutubeIds: ['VAPK8ewGcus'] },
+    { title: '2-Day Aesthetic Intensive', youtubeIds: ['K9Fu_d-RyaE', 'DnofRq7sP0s', 'WDMwxEmePCM', 'Q-SQjDAYb3M'] },
     { title: 'Dental Photography Class', youtubeIds: ['0TB7uGqJG14', 'hacUFdrl0Dg', 'lOSmetRyjV0'] },
   ],
   buttonLabel: 'Join Our Community',

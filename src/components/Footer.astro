@@ -9,9 +9,12 @@ const { settings: s } = Astro.props;
       <p class="text-sm mb-1"><a href={telHref(s.phone)} class="hover:underline">{s.phone}</a> · <a href={`mailto:${s.email}`} class="hover:underline break-all">{s.email}</a></p>
       <p class="text-sm">{s.addressLine1}, {s.addressLine2}</p>
     </div>
-    <div class="md:text-right text-sm font-semibold text-brand-blue">
-      <p class="mb-1"><a href="/terms" class="hover:underline">Terms &amp; Conditions</a> · <a href="/privacy" class="hover:underline">Privacy Policy</a></p>
-      <p>© {new Date().getFullYear()} {s.legalName}</p>
+    <div class="flex items-center gap-6 md:gap-8">
+      <div class="md:text-right text-sm font-semibold text-brand-blue">
+        <p class="mb-1"><a href="/terms" class="hover:underline">Terms &amp; Conditions</a> · <a href="/privacy" class="hover:underline">Privacy Policy</a></p>
+        <p>© {new Date().getFullYear()} {s.legalName}</p>
+      </div>
+      <img src="/brand/pbda-palm-pair.svg" alt="" width="114" height="96" loading="lazy" class="h-20 md:h-24 w-auto ml-auto shrink-0" />
     </div>
   </div>
 </footer>

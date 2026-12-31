@@ -59,11 +59,14 @@ export const POST: APIRoute = async ({ request }) => {
     mutations.push({ patch: { id: 'intensivePage', set: { 'tuition.shortVideoYoutubeIds': [...shorts, short] } } });
     done.push('intensive short video');
   }
+  // Testimonials page: the newest widescreen video goes first and replaces the phone-format one.
   const testimonials = docs.find((d) => d._id === 'testimonialsPage');
   const group = (testimonials?.groups ?? []).find((g: any) => /intensive/i.test(g.title ?? ''));
-  if (group?._key && !(group.shortYoutubeIds ?? []).includes(short)) {
-    mutations.push({ patch: { id: 'testimonialsPage', set: { [`groups[_key=="${group._key}"].shortYoutubeIds`]: [...(group.shortYoutubeIds ?? []), short] } } });
-    done.push('testimonials short video');
+  const wide = 'K9Fu_d-RyaE';
+  if (group?._key && ((group.youtubeIds ?? [])[0] !== wide || (group.shortYoutubeIds ?? []).length)) {
+    const sel = `groups[_key=="${group._key}"]`;
+    mutations.push({ patch: { id: 'testimonialsPage', set: { [`${sel}.youtubeIds`]: [wide, ...(group.youtubeIds ?? []).filter((v: string) => v !== wide)] }, unset: [`${sel}.shortYoutubeIds`] } });
+    done.push('testimonials newest video');
   }
 
   if (!mutations.length) return Response.json({ applied: [], note: 'nothing matched' });
