@@ -1,0 +1,15 @@
+---
+// Loaded only in edit mode (?edit=1): draws the hover outlines and "click to edit" links.
+---
+<script>
+  import { enableVisualEditing } from '@sanity/visual-editing';
+  enableVisualEditing();
+  // Stay in edit mode while moving between pages.
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('a[href]')) {
+    const url = new URL(a.href, location.href);
+    if (url.origin === location.origin && !url.pathname.startsWith('/studio')) {
+      url.searchParams.set('edit', '1');
+      a.href = url.href;
+    }
+  }
+</script>

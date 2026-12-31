@@ -1,55 +1,52 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
 import Check from '../components/Check.astro';
-import consult from '../assets/one-on-one-consultation.png';
-import { oneOnOne } from '../config/site';
-const submit = ['Complete X rays', 'Clinical photos', 'Scans', 'Patient history and goals', 'Your specific questions', 'Signed patient consent'];
+import Img from '../components/Img.astro';
+import { getContent } from '../lib/content';
+const { oneOnOnePage: c, siteSettings: s } = await getContent();
 ---
-<Base title="One on One with Dr. Jiveh | Palm Beach Dental Academy" description="Stuck on a complex case? Submit it and receive a private 40-minute treatment planning consultation with Dr. Farokh Jiveh for $590, scheduled within one week.">
+<Base title={c.seoTitle} description={c.seoDescription}>
   <section class="py-20 md:py-28 bg-white border-b">
     <div class="container mx-auto max-w-4xl text-center">
-      <p class="text-xs font-bold uppercase tracking-[0.2em] mb-4 text-brand-teal">Need a treatment plan quickly?</p>
-      <h1 class="text-4xl md:text-6xl font-black uppercase tracking-tight mb-6 leading-tight"><span class="text-brand-blue">One on One with</span><br /><span class="text-brand-teal">Dr. Jiveh</span></h1>
-      <p class="text-lg md:text-xl text-gray-700 max-w-2xl mx-auto mb-10">Stuck on a complex case or unsure how to confidently present it to your patient?</p>
-      <p class="text-lg text-gray-700 max-w-2xl mx-auto mb-10">Submit your case and receive a 40 minute private consultation with Dr. Jiveh for {oneOnOne.price}, with a consultation date provided within one week.</p>
+      <p class="text-xs font-bold uppercase tracking-[0.2em] mb-4 text-brand-teal">{c.hero.eyebrow}</p>
+      <h1 class="text-5xl md:text-7xl text-brand-blue mb-6">{c.hero.titleLine1}<br />{c.hero.titleLine2}</h1>
+      <p class="text-lg md:text-xl text-gray-700 max-w-2xl mx-auto mb-10">{c.hero.lead}</p>
+      <p class="text-lg text-gray-700 max-w-2xl mx-auto mb-10">{c.hero.text}</p>
       <div class="rounded-xl overflow-hidden shadow-xl max-w-3xl mx-auto">
-        <Image src={consult} alt="Dr. Jiveh conducting a private one-on-one virtual treatment planning consultation" widths={[480, 768, 1536]} sizes="(min-width: 768px) 768px, 100vw" loading="eager" class="w-full aspect-[16/9] object-cover" />
+        <Img image={c.hero.image} widths={[480, 768, 1536]} sizes="(min-width: 768px) 768px, 100vw" eager class="w-full aspect-[16/9] object-cover" />
       </div>
     </div>
   </section>
   <section class="py-20 bg-gray-50">
     <div class="container mx-auto max-w-4xl">
-      <h2 class="text-3xl md:text-4xl font-bold mb-6 leading-tight"><span class="text-brand-blue">25+ Years of Experience.</span> <span class="text-brand-teal">Focused on Your Case.</span></h2>
+      <h2 class="text-3xl md:text-4xl text-brand-blue mb-6">{c.experience.title}</h2>
       <div class="space-y-4 text-lg text-gray-700">
-        <p>Review your diagnosis, treatment options, sequencing, and the best approach for your patient.</p>
-        <p>Just as important, Dr. Jiveh will help you with the psychology of case presentation, removing fear, building confidence, and developing the courage to present comprehensive care with conviction.</p>
-        <p>When comprehensive cases can reach $60,000 or more, how you communicate the treatment can be just as important as how you plan it.</p>
+        {(c.experience.paragraphs ?? []).map((p: string) => <p>{p}</p>)}
       </div>
     </div>
   </section>
   <section class="py-20 bg-white">
     <div class="container mx-auto max-w-4xl">
-      <h2 class="text-3xl md:text-4xl font-bold mb-6 leading-tight"><span class="text-brand-blue">What to</span> <span class="text-brand-teal">Submit</span></h2>
+      <h2 class="text-3xl md:text-4xl text-brand-blue mb-6">{c.whatToSubmit.title}</h2>
       <ul class="space-y-3">
-        {submit.map((s) => <li class="flex items-start gap-3"><Check class="mt-1" /><span class="text-lg text-gray-700">{s}</span></li>)}
+        {(c.whatToSubmit.items ?? []).map((x: string) => <li class="flex items-start gap-3"><Check class="mt-1" /><span class="text-lg text-gray-700">{x}</span></li>)}
       </ul>
     </div>
   </section>
   <section class="py-20 bg-gray-50">
     <div class="container mx-auto max-w-4xl">
-      <div class="bg-white rounded-xl shadow-lg border border-gray-100 p-8 md:p-12 text-center">
-        <h2 class="text-3xl md:text-4xl font-bold mb-4 leading-tight"><span class="text-brand-blue">Book Your</span> <span class="text-brand-teal">Consultation</span></h2>
-        <p class="text-2xl font-bold mb-8 text-brand-blue">40 Minutes | {oneOnOne.price}</p>
-        <Button href={oneOnOne.checkoutUrl} external>Make Payment</Button>
-        <p class="text-base text-gray-600 mt-8 max-w-xl mx-auto">Once payment is received, we'll contact you within 24 hours and schedule your consultation within one week.</p>
+      <div class="bg-white rounded-xl shadow-lg border border-gray-200 p-8 md:p-12 text-center">
+        <h2 class="text-3xl md:text-4xl text-brand-blue mb-4">{c.booking.title}</h2>
+        <p class="text-2xl font-bold mb-8 text-brand-blue">{c.booking.priceLine}</p>
+        <Button href={s.oneOnOne.checkoutUrl} external>{c.booking.buttonLabel}</Button>
+        <p class="text-base text-gray-600 mt-8 max-w-xl mx-auto">{c.booking.note}</p>
       </div>
     </div>
   </section>
   <section class="py-16 bg-white border-t">
     <div class="container mx-auto max-w-4xl text-center">
-      <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tight leading-tight"><span class="text-brand-blue">Get clarity.</span> <span class="text-brand-teal">Lose the fear.</span> <span class="text-brand-blue">Present with confidence.</span></h2>
+      <h2 class="text-3xl md:text-5xl text-brand-blue">{c.closing.title}</h2>
     </div>
   </section>
 </Base>

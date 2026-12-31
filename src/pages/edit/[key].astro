@@ -1,0 +1,49 @@
+---
+// Private edit link: /edit/<EDIT_LINK_KEY>. Anyone who has the link can edit the
+// site without a Sanity account, so treat the link itself like a password.
+// It signs this browser into the Studio with SANITY_EDIT_TOKEN (an Editor token)
+// and opens the hover-to-edit view. Changing EDIT_LINK_KEY in Vercel retires the old link.
+import { timingSafeEqual } from 'node:crypto';
+import { sanity } from '../../lib/content';
+
+const key = (process.env.EDIT_LINK_KEY ?? '').trim();
+const token = (process.env.SANITY_EDIT_TOKEN ?? '').trim();
+const given = (Astro.params.key ?? '').trim();
+const a = Buffer.from(given);
+const b = Buffer.from(key);
+const ok = key.length >= 20 && token !== '' && a.length === b.length && timingSafeEqual(a, b);
+
+Astro.response.headers.set('Cache-Control', 'no-store');
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+Astro.response.headers.set('Referrer-Policy', 'no-referrer');
+if (!ok) return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store' } });
+
+const storageKey = `__studio_auth_token_${sanity.projectId}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Opening the editor…</title>
+  </head>
+  <body>
+    <p id="status" style="font-family: sans-serif; padding: 2rem; max-width: 40rem; line-height: 1.5;">Opening the editor…</p>
+    <script is:inline define:vars={{ storageKey, token, projectId: sanity.projectId }}>
+      // Check the sign-in from this browser first, so a failure is explained here
+      // instead of ending on the Studio's login screen.
+      (async function () {
+        var status = document.getElementById('status');
+        try {
+          var res = await fetch('https://' + projectId + '.api.sanity.io/v2026-11-24/users/me', { headers: { Authorization: 'Bearer ' + token } });
+          if (!res.ok) throw new Error('Sanity answered ' + res.status);
+          localStorage.setItem(storageKey, JSON.stringify({ token: token }));
+          if (!localStorage.getItem(storageKey)) throw new Error('this browser is blocking site storage');
+          location.replace('/studio/presentation#token=' + encodeURIComponent(token));
+        } catch (err) {
+          status.textContent = 'Edit link check failed: ' + err.message + '. Please send this message to your web team.';
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+---
+// One image component for both sources: an image uploaded in Sanity, or the bundled fallback file.
+import { Image } from 'astro:assets';
+import { sanityImage } from '../lib/content';
+interface Props { image: any; widths?: number[]; sizes?: string; class?: string; eager?: boolean; alt?: string }
+const { image, widths = [480, 768, 1100], sizes = '100vw', class: cls = '', eager = false, alt } = Astro.props;
+const locals = import.meta.glob<{ default: ImageMetadata }>('../assets/*', { eager: true });
+const altText = alt ?? image?.alt ?? '';
+const remote = image?.asset?._ref ? sanityImage(image.asset._ref) : undefined;
+const local = image?._local ? locals[`../assets/${image._local}`]?.default : undefined;
+const hs = image?.hotspot;
+const position = hs ? `${Math.round(hs.x * 100)}% ${Math.round(hs.y * 100)}%` : undefined;
+const loading = eager ? 'eager' : 'lazy';
+---
+{remote ? (
+  <img
+    src={`${remote.base}?w=${widths[widths.length - 1]}&auto=format&fit=max`}
+    srcset={widths.filter((w) => w <= remote.width).concat(widths.every((w) => w > remote.width) ? [remote.width] : []).map((w) => `${remote.base}?w=${w}&auto=format&fit=max ${w}w`).join(', ')}
+    sizes={sizes} width={remote.width} height={remote.height} alt={altText} loading={loading} decoding="async"
+    fetchpriority={eager ? 'high' : undefined} class={cls} style={position ? `object-position:${position}` : undefined}
+  />
+) : local ? (
+  <Image src={local} alt={altText} widths={widths.filter((w) => w <= local.width).concat(widths.every((w) => w > local.width) ? [local.width] : [])} sizes={sizes} loading={loading} fetchpriority={eager ? 'high' : undefined} class={cls} />
+) : null}
