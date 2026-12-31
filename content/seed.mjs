@@ -19,6 +19,7 @@ const settings = {
     { label: 'Home', href: '/' },
     { label: 'Live Patient Intensive', href: '/live-patient-intensive' },
     { label: 'One on One', href: '/one-on-one' },
+    { label: 'Microlearnings', href: '/microlearnings' },
     { label: 'About Us', href: '/about' },
     { label: 'Testimonials', href: '/testimonials' },
   ],
@@ -393,6 +394,35 @@ const privacy = {
 };
 
 // Document id -> { title shown in the Studio, starting content }
+const microlearnings = {
+  seoTitle: 'Microlearnings | Palm Beach Dental Academy',
+  seoDescription: 'Short clinical microlearnings with Dr. Farokh Jiveh. Watch one technique in 10–15 minutes, anytime.',
+  hero: {
+    eyebrow: 'Clinical Pearls',
+    title: 'Microlearnings',
+    text: 'One clinical technique in 10–15 minutes, taught by Dr. Farokh Jiveh. Watch anytime.',
+  },
+  items: [
+    {
+      number: '01',
+      series: 'Clinical Pearls',
+      title: 'Single-Tooth Anterior Direct Composite Veneer',
+      details: ['10–15 minutes', 'Watch anytime', '$199'],
+      note: 'Free for PBDA founding members',
+      image: img('microlearning-01-single-tooth-veneer.jpg', 'Single-Tooth Anterior Direct Composite Veneer, before and after'),
+      buttonLabel: 'Get this microlearning',
+      comingSoonLabel: 'Available January 8',
+      checkoutLink: '',
+    },
+  ],
+  crossSell: {
+    title: 'Included with the Founding Membership',
+    text: 'Founding members receive this microlearning free, along with 15 months of membership for the price of 12.',
+    buttonLabel: 'Join Our Community',
+    buttonLink: '/#join',
+  },
+};
+
 export const documents = {
   siteSettings: { title: 'Site settings', data: settings },
   homePage: { title: 'Home page (Membership)', data: home },
@@ -400,6 +430,7 @@ export const documents = {
   oneOnOnePage: { title: 'One on One page', data: oneOnOne },
   aboutPage: { title: 'About Us page', data: about },
   testimonialsPage: { title: 'Testimonials page', data: testimonials },
+  microlearningsPage: { title: 'Microlearnings page', data: microlearnings },
   termsPage: { title: 'Terms & Conditions page', data: terms },
   privacyPage: { title: 'Privacy Policy page', data: privacy },
 };

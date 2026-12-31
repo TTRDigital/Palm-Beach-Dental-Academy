@@ -24,7 +24,7 @@ export const POST: APIRoute = async ({ request }) => {
   if (key.length < 20 || !token || a.length !== b.length || !timingSafeEqual(a, b)) return new Response('Not found', { status: 404 });
 
   const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' };
-  const query = encodeURIComponent('*[_id in ["intensivePage","homePage","testimonialsPage"]]');
+  const query = encodeURIComponent('*[_id in ["intensivePage","homePage","testimonialsPage","siteSettings"]]');
   const read = await fetch(`${api}/query/${sanity.dataset}?query=${query}&perspective=raw`, { headers });
   if (!read.ok) return Response.json({ step: 'read', status: read.status }, { status: 502 });
   const docs: any[] = (await read.json()).result ?? [];
@@ -67,6 +67,17 @@ export const POST: APIRoute = async ({ request }) => {
     const sel = `groups[_key=="${group._key}"]`;
     mutations.push({ patch: { id: 'testimonialsPage', set: { [`${sel}.youtubeIds`]: [wide, ...(group.youtubeIds ?? []).filter((v: string) => v !== wide)] }, unset: [`${sel}.shortYoutubeIds`] } });
     done.push('testimonials newest video');
+  }
+
+  // Navigation: add the Microlearnings page after One on One.
+  const settings = docs.find((d) => d._id === 'siteSettings');
+  const nav: any[] = settings?.navigation ?? [];
+  if (nav.length && !nav.some((n) => n.href === '/microlearnings')) {
+    const at = nav.findIndex((n) => n.href === '/one-on-one');
+    const next = [...nav];
+    next.splice(at < 0 ? nav.length : at + 1, 0, { _key: 'microlearnings', label: 'Microlearnings', href: '/microlearnings' });
+    mutations.push({ patch: { id: 'siteSettings', set: { navigation: next } } });
+    done.push('navigation');
   }
 
   if (!mutations.length) return Response.json({ applied: [], note: 'nothing matched' });
