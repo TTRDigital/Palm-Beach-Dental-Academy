@@ -17,8 +17,10 @@ const { microlearningsPage: c } = await getContent();
   <section class="py-20 bg-gray-50">
     <div class="container mx-auto max-w-6xl grid gap-10">
       {(c.items ?? []).map((m: any) => (
-        <article class="bg-white rounded-xl overflow-hidden grid lg:grid-cols-[1.25fr_1fr]" data-reveal>
-          <Img image={m.image} widths={[640, 960, 1600]} sizes="(min-width: 1024px) 640px, 100vw" class="w-full h-full object-cover aspect-video" />
+        <article class="bg-white rounded-xl overflow-hidden grid lg:grid-cols-[1.25fr_1fr] items-center" data-reveal>
+          <div class="bg-brand-blue self-stretch flex items-center">
+            <Img image={m.image} widths={[640, 960, 1600]} sizes="(min-width: 1024px) 640px, 100vw" class="w-full h-auto" />
+          </div>
           <div class="p-8 md:p-10 flex flex-col justify-center">
             <p class="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-brand-teal mb-4">
               <span class="display text-4xl text-brand-sky tracking-normal">{m.number}</span>{m.series}
