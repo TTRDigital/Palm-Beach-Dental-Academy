@@ -82,9 +82,9 @@ const offerWindow = { end: settings.foundingOffer.endDate };
       menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
       document.addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false));
 
-      // Header shadow once the page scrolls
+      // Hairline under the header once the page scrolls (the CI rules out drop shadows)
       const header = document.querySelector('[data-header]');
-      const onScroll = () => header?.classList.toggle('shadow-md', window.scrollY > 8);
+      const onScroll = () => header?.classList.toggle('border-b', window.scrollY > 8);
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
 

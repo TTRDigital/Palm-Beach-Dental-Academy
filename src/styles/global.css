@@ -3,18 +3,24 @@
 @import "@fontsource/barlow/500.css";
 @import "@fontsource/barlow/600.css";
 @import "@fontsource/barlow/700.css";
-@import "@fontsource/barlow-condensed/700.css";
-@import "@fontsource/barlow-condensed/800.css";
+@import "@fontsource/barlow-semi-condensed/600.css";
+@import "@fontsource/barlow-semi-condensed/800.css";
 
-/* Design tokens taken from the client's membership mockup. */
+/* Design tokens from the Palm Beach Dental Academy CI guideline v1.0 (December 2026). */
 @theme {
-  --color-brand-blue: #2c2978;  /* navy: headings, dark panels */
-  --color-brand-teal: #295eac;  /* blue: buttons, eyebrows, links */
-  --color-brand-sky: #498ed9;   /* card numerals */
-  --color-brand-cyan: #5ac0eb;  /* accents on navy */
-  --color-gray-50: #f1f4fb;     /* tinted section background */
-  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Barlow Condensed", "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-blue: #2E2A7A;   /* Academy Indigo: headlines, logo, dark panels */
+  --color-brand-teal: #2B5FAD;   /* Royal Blue: subheads, labels, buttons, links */
+  --color-brand-violet: #6B5FAE; /* Violet: gradient start, number badges */
+  --color-brand-sky: #4A8FD9;    /* Ocean: big section numerals, large type only */
+  --color-brand-cyan: #5BC0EB;   /* Sky: rings, icons, numerals on dark */
+  --color-brand-aqua: #7DD0D8;   /* Aqua: gradient end */
+  --color-gray-50: #F2F5FB;      /* Ice: panels, cards, tinted sections */
+  --color-gray-500: #5B6270;     /* Slate: captions, meta */
+  --color-gray-600: #5B6270;
+  --color-gray-700: #1B2233;     /* Ink: body text */
+  --color-gray-900: #1B2233;
+  --font-sans: "Barlow", Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Semi Condensed", "Arial Narrow", "Barlow", ui-sans-serif, system-ui, sans-serif;
 }
 
 @utility container {
@@ -28,10 +34,10 @@
   *, ::before, ::after { border-color: var(--color-gray-200); }
   html { scroll-behavior: smooth; scroll-padding-top: 8rem; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body { color: #1b1f3b; }
+  body { color: #1B2233; }
   :focus-visible { outline: 2px solid var(--color-brand-teal); outline-offset: 2px; }
 
-  /* Mockup headings: condensed, uppercase, one colour. */
+  /* CI headlines: Barlow Semi Condensed ExtraBold caps, Indigo. */
   h1, h2, .display {
     font-family: var(--font-display);
     font-weight: 800;
@@ -44,8 +50,18 @@
 /* Headings are one colour in the mockup (unlayered so it wins over utilities). */
 :is(h1, h2, h3, h4) > span.text-brand-teal { color: var(--color-brand-blue); }
 
+/* Signature gradient, left to right only: Violet -> Ocean -> Sky -> Aqua. */
 .bg-brand-gradient,
-.bg-brand-gradient-diagonal { background: linear-gradient(90deg, #6a5fae 0%, #498ed9 50%, #58bae9 75%, #7aced8 100%); }
+.bg-brand-gradient-diagonal { background: linear-gradient(90deg, #6B5FAE 0%, #4A8FD9 40%, #5BC0EB 72%, #7DD0D8 100%); }
+
+/* CI: no drop shadows anywhere; panels are Ice with 12 px corners and no border.
+   On an Ice section the panel turns white so it still reads as a panel. */
+[class*="shadow-"], .shadow { box-shadow: none !important; }
+main { --panel: #F2F5FB; --panel-inner: #FFFFFF; }
+main section.bg-gray-50 { --panel: #FFFFFF; --panel-inner: #F2F5FB; }
+main .rounded-xl.bg-white { background-color: var(--panel); border-width: 0; }
+main .rounded-xl.bg-white .bg-gray-50.border { background-color: var(--panel-inner); border-width: 0; }
+main .rounded-xl.bg-gray-50.border { border-width: 0; }
 
 /* Founding-offer switching. <html data-offer> is set in the <head> from the date
    (see src/config/site.ts). Without JavaScript the founding offer is shown. */
