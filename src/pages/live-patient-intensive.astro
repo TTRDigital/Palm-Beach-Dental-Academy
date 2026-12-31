@@ -9,7 +9,7 @@ import Rich from '../components/Rich.astro';
 import { getContent } from '../lib/content';
 
 const { intensivePage: c } = await getContent();
-const frames = ['aspect-[2/1] bg-black', 'aspect-[2/1] bg-black', 'aspect-[2.4/1] bg-white', 'aspect-[2.4/1] bg-white'];
+const frames = ['aspect-[2/1] bg-black', 'aspect-[2.4/1] bg-white', 'aspect-[2/1] bg-black', 'aspect-[2.4/1] bg-white'];
 
 const eventSchema = {
   '@context': 'https://schema.org',
@@ -81,7 +81,7 @@ const eventSchema = {
   <section class="py-24 bg-white" id="modules">
     <div class="container mx-auto">
       <div class="text-center mb-16">
-        <Heading a={c.modules.title} />
+        <Heading eyebrow={c.modules.eyebrow} a={c.modules.title} />
       </div>
       <div class="grid md:grid-cols-2 gap-8 lg:gap-10 max-w-7xl mx-auto">
         {(c.modules.items ?? []).map((m: any, i: number) => (
@@ -90,6 +90,10 @@ const eventSchema = {
               <Img image={m.image} sizes="(min-width: 768px) 640px, 100vw" class="w-full h-full object-cover object-center" />
             </div>
             <div class="p-8 flex-1">
+              <p class="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-brand-teal mb-4">
+                <span class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-violet text-white text-base tracking-normal">{i + 1}</span>
+                Procedure {i + 1} of {c.modules.items.length}
+              </p>
               <h3 class="text-2xl font-bold mb-4 leading-tight text-brand-blue">{m.title}{m.subtitle && <><br />{m.subtitle}</>}</h3>
               <p class="text-gray-700 leading-relaxed">{m.text}</p>
             </div>

@@ -161,7 +161,7 @@ const home = {
       rows: [
         { label: '12 months of membership', value: '$3,600 value' },
         { label: '3 complimentary months', value: '$900 value' },
-        { label: 'E-learning course: Single-Tooth Direct Composite Restorations and Veneers', value: '$199 value' },
+        { label: 'E-learning course: Single-Tooth Anterior Direct Composite Veneer', value: '$199 value' },
       ],
       totalLabel: 'Total value',
       totalValue: '$4,699',
@@ -249,12 +249,13 @@ const intensive = {
     image: img('community-dinner.jpg', 'Intensive participants with Dr. Jiveh'),
   },
   modules: {
+    eyebrow: 'Two days. Four procedures. Real patients.',
     title: 'What you’ll learn over two days',
     items: [
-      { title: 'Smile Design and Preparation', subtitle: 'for Indirect Porcelain Veneers', text: 'Smile design, digital smile simulation, treatment planning, preparation protocols and temporization, using a diagnostic wax-up created from the Digital Smile Design.', image: img('smile-design.png', 'Smile design dental proportion diagram') },
-      { title: 'Clinical Photography', subtitle: 'and Patient Experience', text: 'Clinical and portrait photography with a DSLR camera, plus how office culture, energy and the first visit build trust, case acceptance and retention.', image: img('clinical-photography.jpg', 'Clinical photography session in Dr. Jiveh’s office') },
+      { title: 'New Patient Experience', subtitle: 'and Photography', text: 'Clinical and portrait photography with a DSLR camera, plus how office culture, energy and the first visit build trust, case acceptance and retention.', image: img('clinical-photography.jpg', 'Clinical photography session in Dr. Jiveh’s office') },
       { title: 'Direct', subtitle: 'Composite Veneers', text: 'Natural, lifelike composite veneers through artistic layering, cut-back techniques, tinting, staining, contouring and polishing.', image: img('direct-composite-veneers.png', 'Direct composite veneers before and after') },
-      { title: 'Bonding of', subtitle: 'Indirect Restorations', text: 'Bonding protocols and restoration delivery, plus a visit to the dental laboratory to see fabrication workflows, material selection and the craftsmanship behind exceptional porcelain.', image: img('bonding-indirect-restorations.png', 'Bonding of indirect restorations before and after') },
+      { title: 'Smile Design, Indirect Preparation', subtitle: 'and Provisionals', text: 'Smile design, digital smile simulation, treatment planning, preparation protocols and temporization, using a diagnostic wax-up created from the Digital Smile Design.', image: img('smile-design.png', 'Smile design dental proportion diagram') },
+      { title: 'Cementation of', subtitle: 'Indirect Restorations', text: 'Bonding protocols and restoration delivery, plus a visit to the dental laboratory to see fabrication workflows, material selection and the craftsmanship behind exceptional porcelain.', image: img('bonding-indirect-restorations.png', 'Bonding of indirect restorations before and after') },
     ],
     buttonLabel: 'Register Now',
   },
